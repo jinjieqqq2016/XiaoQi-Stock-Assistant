@@ -1,8 +1,26 @@
-# 小七股票助手 ESP32 固件
+# 小七股票助手 · XiaoQi Stock Assistant
 
-这是面向微雪 ESP32-S3-Touch-AMOLED-1.75C 圆屏的固件工程。项目提供圆屏看盘界面、股票列表、K 线、Wi-Fi 配置、按键语音采集和本地设备控制。
+[网页安装](https://rhino918.github.io/XiaoQi-Stock-Assistant/) · [下载 v1.0.0 预览版](https://github.com/rhino918/XiaoQi-Stock-Assistant/releases/tag/v1.0.0) · [选购、组装与使用](INSTALL.md) · [English](README.en.md)
 
-本仓库只包含 ESP32 固件，不包含小七语音识别服务器、设备管理后台、OTA 发布后台、生产设备数据库或签名私钥。
+把微雪 **ESP32-S3-Touch-AMOLED-1.75C** 变成一台桌面看盘小圆屏。左右滑动浏览自选股，点开一只看分钟走势，也可以把三只股票放在同一屏。短按电源键，切换成时钟。
+
+| 自选行情 | 分钟 K 线 | 待机时钟 |
+| :---: | :---: | :---: |
+| ![自选股列表](docs/watchlist.jpg) | ![个股分钟走势](docs/chart.jpg) | ![桌面时钟](docs/clock.jpg) |
+
+### 从个股到新闻
+
+打开个股，点「新闻」，上下滑动浏览标题和来源，点开查看摘要。以下为实机照片，行情和新闻为拍摄时的内容。
+
+<img src="docs/headlines.jpg" alt="新闻列表" width="48%"> <img src="docs/news.jpg" alt="新闻近照" width="48%">
+
+## 快速开始
+
+1. 准备上述型号的 32 MB Flash 开发板和 USB-C 数据线。用电脑 Chrome 或 Edge 打开[安装页](https://rhino918.github.io/XiaoQi-Stock-Assistant/)。
+2. 点「连接设备」，选择新出现的串口并确认安装。写入会覆盖原固件，擦除会清空原有设置。预览版已完成编译，待独立真机测试。
+3. 圆屏顶部下滑，点「Wi-Fi 设置」连接 2.4 GHz 网络，进入「自选管理」添加股票。
+
+开源版提供 ESP32 固件与网页安装工具。远程语音默认关闭，设备管理和 OTA 需要自行配置兼容服务。实机照片用于界面展示。
 
 ## 已包含的功能
 
@@ -23,7 +41,7 @@
 
 固件不会默认向小七生产服务器发送语音、设备状态或股票查看记录。
 
-开启兼容的语音识别服务后，设备会在用户按下语音键时，把录音发送到 `menuconfig` 中配置的 HTTPS 地址。语音识别默认关闭。
+自行编译启用远程语音并完成配对后，设备会在用户按下语音键时，把录音发送到 `menuconfig` 中配置的 HTTPS 地址。语音识别默认关闭。
 
 设备管理及 OTA 云端功能需要自行部署或配置兼容服务。仓库不含任何生产设备编号、管理令牌、数据库或签名私钥。
 
@@ -54,7 +72,7 @@ idf.py build
 idf.py -p COMx flash monitor
 ```
 
-把 `COMx` 换成实际串口。完整 Flash 擦除后设备会恢复出厂设置。日常修改固件建议使用 OTA。
+把 `COMx` 换成实际串口。完整 Flash 擦除后设备会恢复出厂设置。自编译版本使用自己的签名密钥。发布包维护者可运行 `python tools/package_release.py` 更新网页镜像并在 `build/` 生成 ZIP，提交前核对版本和签名。
 
 ## 字体和生成资源
 

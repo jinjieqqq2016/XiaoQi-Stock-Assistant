@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小七股票助手 · XiaoQi USB Installer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong><i aria-hidden="true"></i>XiaoQi</strong><nav><a href="https://github.com/rhino918/XiaoQi-Stock-Assistant/blob/main/INSTALL.md" data-en="Guide">安装教程</a><a href="https://github.com/rhino918/XiaoQi-Stock-Assistant">GitHub ↗</a><button id="language">English</button></nav></header>
+<main>
+<section>
+<div class="version" data-en="OPEN FIRMWARE  /  v1.0.0 PREVIEW">开源固件　/　v1.0.0 预览版</div>
+<h1 data-en="XiaoQi Stock Assistant">小七股票助手</h1>
+<p class="lead" data-en="Track up to 20 mainland Chinese and US stocks. Compare three charts, read company news or switch to a desk clock. Device menus are in Chinese.">在圆屏上关注 20 只 A 股和美股，同时看三只股票的走势。点开个股读新闻，轻按电源键切换桌面时钟。</p>
+<h2 data-en="Install via USB">通过 USB 安装</h2>
+<p data-en="For Waveshare ESP32-S3-Touch-AMOLED-1.75C with 32 MB flash only. Connect it with a USB data cable and select the new serial port.">仅适配微雪 ESP32-S3-Touch-AMOLED-1.75C（32 MB）。请用 USB 数据线连接电脑，选择新增的串口。</p>
+<div class="actions">
+<esp-web-install-button manifest="firmware/manifest.json">
+<button id="install" slot="activate" disabled data-en="Connect device">连接设备</button>
+<span slot="unsupported" data-en="Use desktop Chrome or Edge.">请用电脑版 Chrome 或 Edge 打开。</span>
+<span slot="not-allowed" data-en="Open this page over HTTPS.">请用 HTTPS 打开本页。</span>
+</esp-web-install-button>
+<a class="download" href="https://github.com/rhino918/XiaoQi-Stock-Assistant/releases/download/v1.0.0/XiaoQi-175C-v1.0.0.zip" data-en="Download ZIP ↓">下载固件包 ↓</a>
+</div>
+<p id="status" role="status" data-en="Loading USB installer…">正在加载安装工具…</p>
+<p class="note" data-en="Flashing replaces the existing firmware. Erasing also clears Wi-Fi, pairing and watchlist data. Remote voice is off. This build awaits on-device testing.">安装将覆盖原固件。勾选擦除还会清空 Wi-Fi、配对和自选股。公开版默认关闭远程语音，本版待真机验证。</p>
+</section>
+<figure>
+<img id="photo" src="chart.jpg" alt="分钟 K 线" width="960" height="960">
+<figcaption aria-label="实拍相册">
+<button data-photo="chart" aria-pressed="true" data-en="Chart">分钟 K 线</button>
+<button data-photo="watchlist" aria-pressed="false" data-en="Watchlist">自选行情</button>
+<button data-photo="headlines" aria-pressed="false" data-en="News">个股新闻</button>
+<button data-photo="news" aria-pressed="false" data-en="Detail">新闻近照</button>
+<button data-photo="clock" aria-pressed="false" data-en="Clock">待机时钟</button>
+</figcaption>
+</figure>
+</main>
+<footer><span data-en="After installation, swipe down from the top and open Wi-Fi 设置 to join a 2.4 GHz network.">安装完成后，从圆屏顶部下滑，进入「Wi-Fi 设置」连接 2.4 GHz 网络。</span><a href="firmware/SHA256SUMS.txt">SHA-256 ↗</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

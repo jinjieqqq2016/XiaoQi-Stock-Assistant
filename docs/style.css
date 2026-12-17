@@ -1,0 +1,36 @@
+* { box-sizing:border-box }
+body { background:#101313; color:#f5f5ee; max-width:1270px; margin:auto; padding:0 5%; font:16px/1.75 Arial,"Microsoft YaHei",sans-serif }
+header,nav,footer,.actions,strong,figcaption { display:flex; align-items:center; gap:24px }
+header,footer,figcaption { justify-content:space-between }
+header { height:88px; border-bottom:1px solid #323837 }
+strong { gap:10px; font-size:24px; letter-spacing:-1px }
+i { width:24px; height:24px; border-radius:50%; background:linear-gradient(120deg,#a2efcd 44%,transparent 44% 55%,#a2efcd 55%) }
+a,button { color:inherit; text-decoration:none; cursor:pointer; font:inherit; background:none; border:0; padding:0 }
+a:hover,button:hover,button[aria-pressed=true],.version { color:#a2efcd }
+nav,footer,.note,#status { font-size:14px; color:#afb9b7 }
+main { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:7%; padding:clamp(32px,6vw,88px) 0 }
+.version { font:14px/1.6 Consolas,monospace; letter-spacing:1px }
+h1 { font-size:clamp(40px,4.6vw,68px); line-height:1.14; margin:20px 0; letter-spacing:-.045em }
+h2 { font-size:21px; margin:32px 0 6px }
+p { color:#c5ceca; margin:0 }
+.lead { font-size:18px }
+.actions { margin:22px 0 16px; flex-wrap:wrap; gap:18px }
+#install { padding:12px 32px; background:#a2efcd; color:#0d251d; border-radius:9px; font-weight:bold }
+#install:hover { background:#ceffe9 }
+#install:disabled { opacity:.45; cursor:wait }
+.download { border-bottom:1px solid #77857d }
+figure { margin:0; min-width:0 }
+img { display:block; width:100%; height:auto; border-radius:22px }
+figcaption { gap:4px; font-size:14px; color:#b5beba; flex-wrap:wrap }
+figcaption button { padding:14px 0 7px; border-bottom:2px solid transparent }
+button[aria-pressed=true] { border-color:currentColor }
+footer { border-top:1px solid #323837; padding:24px 0; flex-wrap:wrap }
+@media(max-width:850px) {
+  main { grid-template-columns:1fr; gap:30px }
+  header { height:68px; gap:8px }
+  nav { gap:12px; font-size:13px }
+  strong { font-size:19px; gap:6px }
+  i { width:18px; height:18px }
+  figcaption { font-size:12px }
+  .lead { font-size:16px }
+}

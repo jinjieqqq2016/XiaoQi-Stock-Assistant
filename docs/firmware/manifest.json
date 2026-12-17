@@ -1,0 +1,32 @@
+{
+  "name": "XiaoQi 1.75C",
+  "version": "1.0.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "bootloader.bin",
+          "offset": 0
+        },
+        {
+          "path": "partition-table.bin",
+          "offset": 32768
+        },
+        {
+          "path": "stock_companion_175c.bin",
+          "offset": 65536
+        },
+        {
+          "path": "srmodels.bin",
+          "offset": 8454144
+        },
+        {
+          "path": "ota_data_initial.bin",
+          "offset": 11599872
+        }
+      ]
+    }
+  ]
+}

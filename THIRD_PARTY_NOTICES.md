@@ -30,3 +30,8 @@
 
 ESP-IDF 自身及其依赖组件遵循各自上游许可。构建系统会根据锁定清单下载依赖包，重新分发时应同时保留相应声明。
 
+
+## USB 与网页安装
+
+- espressif/usb 1.6.1、usb_host_uac 1.5.1，Apache-2.0，见 `licenses/USB-LICENSE.txt` 和 `licenses/USB-HOST-UAC-LICENSE.txt`。
+- 网页通过 jsDelivr 加载 [ESP Web Tools 10.5.2](https://github.com/esphome/esp-web-tools)，由浏览器提供 USB 串口授权。
