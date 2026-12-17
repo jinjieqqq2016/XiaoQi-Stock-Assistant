@@ -1,0 +1,8 @@
+/build/
+/managed_components/
+/sdkconfig
+/sdkconfig.old
+/.ota-signing.pem
+/fleet-private.pem
+*.pem
+__pycache__/

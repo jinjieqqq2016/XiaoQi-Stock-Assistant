@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>股票陪伴助手 · 手机管理</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, "Microsoft YaHei", sans-serif;
+      background: #050a0e; color: #f1f7f7; font-size: 16px; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    main { width: min(100% - 36px, 520px); margin: 48px auto; }
+    h1 { font-size: clamp(26px, 7vw, 38px); margin: 0 0 20px; letter-spacing: -.04em; }
+    h2 { font-size: 18px; margin: 0 0 18px; }
+    section, form { background: #101b22; border: 1px solid #273740;
+      border-radius: 22px; padding: clamp(16px, 5vw, 28px); margin-bottom: 14px; }
+    label { display: block; margin-top: 15px; }
+    input:not([type=checkbox]), select, textarea { font: inherit; color: inherit; background: #071216;
+      border: 1px solid #35434a; width: 100%; border-radius: 10px; padding: 11px 13px; margin-top: 6px; }
+    input:focus, textarea:focus, button:focus-visible { outline: 2px solid #70e5cb; outline-offset: 2px; }
+    textarea { min-height: 145px; resize: vertical; line-height: 1.5; }
+    .note { color: #a9bac2; font-size: .9rem; line-height: 1.6; }
+    .header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .check { display: flex; gap: 8px; align-items: center; }
+    .check input { width: 20px; height: 20px; accent-color: #70e5cb; }
+    button { background: #70e5cb; margin-top: 18px; padding: 12px 20px;
+      color: #041411; border: 0; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: progress; }
+    #status { min-height: 1.8em; line-height: 1.65; color: #70e5cb; }
+    #status[data-error="true"] { color: #ff9a9a; }
+    summary { cursor:pointer; margin-top:20px; color:#70e5cb; }
+    #reset { color:#ff9999; background:transparent; }
+    #status:not(:empty) { position:sticky; bottom:0; padding:12px; background:#101b22; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>股票陪伴助手</h1>
+    <form id="unlock">
+      <label for="key">屏幕上的 8 位管理码</label>
+      <input id="key" type="password" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required>
+      <button>打开管理页</button>
+    </form>
+    <form id="settings" hidden>
+      <div class="header"><h2>连接 Wi-Fi</h2><button type="button" id="scan">重新搜索</button></div>
+      <select id="networks" aria-label="附近的网络"><option value="">选择附近的 Wi-Fi</option></select>
+      <div id="scan-state" role="status" class="note"></div>
+      <label for="ssid">2.4 GHz Wi-Fi 名称</label>
+      <input id="ssid" maxlength="32" required>
+      <label for="password">Wi-Fi 密码</label>
+      <input id="password" type="password" maxlength="63" autocomplete="new-password">
+      <label class="check"><input id="open-wifi" type="checkbox">这是无密码的 Wi-Fi</label>
+      <p class="note">Wi-Fi 名称不变时，留空可沿用已保存的密码。</p>
+      <button>保存并连接</button>
+      <hr style="border: 0; border-top: 1px solid #273740; margin: 24px 0">
+      <div class="header"><h2><label for="stocks" style="margin: 0">自选股</label></h2><output id="count">0 / 20</output></div>
+      <textarea id="stocks" spellcheck="false" autocapitalize="off" placeholder="600519&#10;AAPL&#10;NVDA"></textarea>
+      <p class="note">可混合填写 6 位 A 股代码和美股代码，例如 600519、AAPL、NVDA。用换行、空格或逗号分隔。</p>
+      <hr style="border: 0; border-top: 1px solid #273740; margin: 24px 0">
+      <details><summary>屏幕与语音</summary>
+      <label for="compact">自选行情</label>
+      <select id="compact"><option value="0">每页 3 只</option><option value="1">每页 4 只</option></select>
+      <label for="start_page">开机页面</label>
+      <select id="start_page"><option value="0">自选行情</option><option value="1">三股 K 线</option><option value="2">第一只自选股</option></select>
+      <label for="rotate_seconds">自选列表自动翻页</label>
+      <select id="rotate_seconds"><option value="0">关闭</option><option value="10">10 秒</option><option value="20">20 秒</option><option value="30">30 秒</option><option value="60">60 秒</option></select>
+      <label for="voice_mode">小七语音</label>
+      <select id="voice_mode"><option value="1">仅按键</option><option value="2">关闭</option></select>
+      </details>
+      <p class="note">美股使用腾讯行情，时间为美东时间，数据可能延迟。分时图显示每分钟价格。</p>
+      <button>保存设置</button>
+    </form>
+    <form id="preferences" hidden>
+      <h2>隐私设置</h2>
+      <label class="check"><input type="checkbox" id="share">分享使用统计</label>
+      <p class="note">设备状态会定期上报。开启后额外分享自选数量、功能使用次数、行情请求错误和加载耗时，按设备统计，保存 30 天。</p>
+      <label class="check"><input type="checkbox" id="tickers">分享查看过的股票代码和次数</label>
+      <p class="note">关闭授权并保存后，下次联网时清除对应云端统计。</p>
+      <button>保存隐私设置</button>
+      <button type="button" id="erase-stats">关闭并清除使用统计</button>
+    </form>
+    <form id="voice-pair" hidden>
+      <h2>小七语音查股</h2>
+      <label for="voice-code">股票屏配对码</label>
+      <input id="voice-code" type="password" maxlength="64" autocomplete="off" spellcheck="false">
+      <p id="voice-state" class="note"></p>
+      <button type="submit">保存配对</button>
+      <button type="button" id="voice-clear" hidden>解除配对</button>
+    </form>
+    <form id="updates" hidden>
+      <label for="update-url">设备绑定信息或 HTTPS 固件直链</label>
+      <input id="update-url" type="password" required maxlength="239" autocomplete="off" spellcheck="false">
+      <button>保存更新地址</button>
+    </form>
+    <button id="reset" hidden>恢复出厂设置</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    let originalSsid = '';
+    let key = '';
+
+    function message(text, error = false) {
+      $('status').textContent = text;
+      $('status').dataset.error = error;
+    }
+
+    function stockTokens() {
+      return $('stocks').value.trim().split(/[\s,，;；]+/).filter(Boolean);
+    }
+
+    const optionNames = ['compact', 'voice_mode', 'start_page', 'rotate_seconds'];
+    async function scan() {
+      $('scan').disabled = true;
+      $('scan-state').textContent = '正在搜索附近的 2.4 GHz 网络…';
+      try {
+        const list = await request({ path: '/wifi' });
+        $('networks').replaceChildren(new Option('选择附近的 Wi-Fi', ''));
+        for (const item of list) {
+          const signal = item.signal > -60 ? '强' : item.signal > -75 ? '中' : '弱';
+          const option = new Option(item.name + ' · ' + signal + (item.open ? ' · 开放' : ''), item.name);
+          option.dataset.open = String(item.open);
+          $('networks').add(option);
+        }
+        $('scan-state').textContent = list.length ? '找到 ' + list.length + ' 个网络' : '未发现网络，可手动输入名称。';
+      } catch {
+        $('scan-state').textContent = '设备正在连接或搜索失败，请稍后重新搜索。';
+      } finally {
+        $('scan').disabled = false;
+      }
+    }
+    $('scan').onclick = scan;
+    $('networks').onchange = () => {
+      if (!$('networks').value) return;
+      $('ssid').value = $('networks').value;
+      $('password').value = '';
+      $('open-wifi').checked = $('networks').selectedOptions[0].dataset.open === 'true';
+      $('open-wifi').dispatchEvent(new Event('change'));
+      if (!$('open-wifi').checked) $('password').focus();
+    };
+    $('ssid').oninput = () => {
+      $('networks').value = '';
+      $('open-wifi').checked = false;
+      $('open-wifi').dispatchEvent(new Event('change'));
+    };
+    $('reset').onclick = async () => {
+      if (!confirm('清除 Wi-Fi、自选股、设备设置和小七配对，并重启设备？')) return;
+      try {
+        await request({path: '/reset', method: 'POST', body: 'RESET'});
+        location.reload();
+      } catch { message('请查看圆屏是否已进入配网状态。', true); }
+    };
+
+    $('stocks').addEventListener('input', () => {
+      $('count').textContent = `${stockTokens().length} / 20`;
+    });
+
+    $('open-wifi').addEventListener('change', () => {
+      $('password').disabled = $('open-wifi').checked;
+    });
+
+    async function request(options = {}) {
+      const headers = { 'X-Setup-Key': key, ...options.headers };
+      const { path = '/config', ...init } = options;
+      const response = await fetch(path, { ...init, headers, cache: 'no-store' });
+      if (response.status === 403) throw new Error('管理码错误或设备已重启。请查看设备屏幕。');
+      if (response.status === 400) throw new Error('请检查 Wi-Fi 和股票代码。股票代码不能重复。');
+      if (!response.ok) throw new Error('设备暂时无法保存设置，请重试。');
+      return response.json();
+    }
+
+    $('updates').onsubmit = async event => {
+      event.preventDefault();
+      const button = event.submitter;
+      button.disabled = true;
+      try {
+        await request({path: '/update-url', method: 'POST', body: $('update-url').value.trim()});
+        message('已保存。请在圆屏下拉设置中打开系统更新。');
+      } catch {
+        message('保存失败，请核对 HTTPS 地址、管理码和升级状态。', true);
+      } finally {
+        button.disabled = false;
+      }
+    };
+    function syncPrivacy() {
+      $('tickers').disabled = !$('share').checked;
+      if (!$('share').checked) $('tickers').checked = false;
+    }
+    $('share').onchange = syncPrivacy;
+    $('preferences').onsubmit = async event => {
+      event.preventDefault();
+      const consent = $('share').checked ? ($('tickers').checked ? 2 : 1) : 0;
+      try {
+        await request({path:'/preferences',method:'POST',body:String(consent)});
+        message('已保存，联网后同步隐私设置。');
+      } catch { message('保存失败，请检查管理码和连接。',true); }
+    };
+    $('erase-stats').onclick = () => {
+      if (!confirm('关闭并清除这台设备的云端使用统计？')) return;
+      $('share').checked = false;
+      syncPrivacy();
+      $('preferences').requestSubmit();
+    };
+    const quick = /^#wifi=[0-9]{8}$/.test(location.hash);
+    $('unlock').addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = event.submitter;
+      button.disabled = true;
+      key = $('key').value;
+      try {
+        const result = await request();
+        for (const name of optionNames) $(name).value = result[name];
+        $('reset').hidden = false;
+        $('updates').hidden = false;
+        scan();
+        originalSsid = $('ssid').value = result.ssid;
+        $('stocks').value = result.stocks.map(code => /^(sh|sz|bj)\d{6}$/.test(code) ? code.slice(2) : code).join('\n');
+        $('stocks').dispatchEvent(new Event('input'));
+        $('unlock').hidden = true;
+        $('settings').hidden = false;
+        $('voice-pair').hidden = false;
+        $('preferences').hidden = quick;
+        $('share').checked = result.consent > 0;
+        $('tickers').checked = result.consent === 2;
+        syncPrivacy();
+        if (quick) {
+          $('ssid').value = '';
+          $('ssid').placeholder = '隐藏网络可手动填写';
+          $('reset').hidden = $('updates').hidden = $('voice-pair').hidden = true;
+          const save = $('settings').querySelector('button:not([type])');
+          for (let el=save.nextElementSibling; el; el=el.nextElementSibling) el.hidden=true;
+        }
+        showVoiceState(result.voicePaired);
+        message('');
+      } catch (error) {
+        message(error.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $('settings').addEventListener('submit', async event => {
+      event.preventDefault();
+      const stocks = stockTokens();
+      if (stocks.length > 20 || stocks.some(stock => !/^(?:(?:sh|sz|bj))?\d{6}$|^(?=.{1,8}$)[a-z]+(?:\.[a-z]+)?$/i.test(stock))) {
+        return message('最多添加 20 只股票，请检查 A 股代码或美股代码。', true);
+      }
+      const preferences = Object.fromEntries(optionNames.map(name => [name, Number($(name).value)]));
+      const ssid = $('ssid').value;
+      const password = $('open-wifi').checked ? '' : $('password').value || undefined;
+      if (quick && password === undefined) return message('请输入 Wi-Fi 密码。', true);
+      if (password === undefined && ssid !== originalSsid) return message('请填写新 Wi-Fi 的密码，或勾选无密码。', true);
+      if (new TextEncoder().encode(ssid).length > 32) return message('Wi-Fi 名称过长。', true);
+      if (password && (new TextEncoder().encode(password).length < 8 ||
+                       new TextEncoder().encode(password).length > 63)) return message('请填写有效的 Wi-Fi 密码。', true);
+      const button = event.submitter;
+      button.disabled = true;
+      try {
+        const result = await request({ method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ssid, password, stocks, ...preferences }) });
+        $('password').value = '';
+        if (result.restart) {
+          $('reset').hidden = true;
+          $('updates').hidden = true;
+          $('settings').hidden = true;
+          $('voice-pair').hidden = true;
+          message('已保存。设备正在重启，请查看圆屏上的地址。');
+        } else {
+          message('已保存，自选行情正在刷新。');
+        }
+      } catch (error) {
+        message(error.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    function showVoiceState(paired) {
+      $('voice-clear').hidden = !paired;
+      $('voice-state').textContent = paired ? '已保存配对。圆屏联网后按语音键即可查股。' : '填入为这块股票屏生成的配对码。';
+    }
+
+    async function pairVoice(code, button) {
+      button.disabled = true;
+      try {
+        await request({ path: '/voice-pair', method: 'POST', body: code });
+        $('voice-code').value = '';
+        showVoiceState(Boolean(code));
+        message(code ? '已保存小七配对。' : '已解除小七配对。');
+      } catch (error) {
+        message(error.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    $('voice-pair').addEventListener('submit', event => {
+      event.preventDefault();
+      const code = $('voice-code').value.trim();
+      if (!/^[0-9a-f]{64}$/.test(code)) return message('请粘贴完整的股票屏配对码。', true);
+      pairVoice(code, event.submitter);
+    });
+    $('voice-clear').addEventListener('click', event => pairVoice('', event.currentTarget));
+    if (quick) {
+      $('key').value = location.hash.slice(6);
+      history.replaceState(null, '', location.pathname);
+      $('unlock').querySelector('button').click();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+menu "XiaoQi Stock Assistant"
+
+config STOCK_ASSISTANT_REMOTE_VOICE
+    bool "Enable a compatible remote voice recognition service"
+    default n
+    help
+        Remote voice is disabled by default. Enabling it sends recorded audio to
+        the service URL below when the user presses the voice button.
+
+if STOCK_ASSISTANT_REMOTE_VOICE
+
+config STOCK_ASSISTANT_VOICE_URL
+    string "Voice recognition endpoint"
+    default ""
+    help
+        HTTPS endpoint accepting raw 16 kHz PCM and returning a JSON stock code.
+
+endif
+
+endmenu

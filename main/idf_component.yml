@@ -1,0 +1,9 @@
+dependencies:
+  idf: '>=5.5'
+  espressif/cjson: '1.7.19~2'
+  espressif/esp_lcd_co5300: '2.2.0'
+  espressif/esp_lvgl_port: '2.9.2'
+  espressif/esp_codec_dev: '2.0.0-beta5'
+  espressif/esp-sr: '2.4.7'
+  waveshare/esp_lcd_touch_cst9217: '1.0.4'
+  lvgl/lvgl: '9.5.0'
