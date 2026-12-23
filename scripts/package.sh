@@ -54,5 +54,5 @@ python -m esptool --chip esp32s3 -p /dev/cu.usbmodemXXXX -b 921600 \\
   0x0 XiaoQi-175C-full-merged.bin
 TXT
 
-echo "已生成 $OUT："
+echo "已生成目录 $OUT"
 ls -lh "$OUT"

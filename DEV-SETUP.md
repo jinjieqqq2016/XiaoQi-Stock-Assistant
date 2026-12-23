@@ -100,6 +100,9 @@ idf.py -p /dev/cu.usbmodemXXXX flash monitor
 | `build/ota_data_initial.bin` | 8.0 KB |
 | `build/XiaoQi-175C-full-merged.bin` | 11 MB（0x0 起单文件烧录） |
 
+### 关于官方网页安装器
+<https://rhino918.github.io/XiaoQi-Stock-Assistant/> 装的是**官方密钥签名**的 v1.0.0 固件；本机自编译固件用的是我们自己的 `.ota-signing.pem`，两者不能混用 OTA，也别用官方页面覆盖自编译版本，统一走上面的 esptool 脚本。
+
 ---
 
 ## 5. 代码结构（`main/`，共约 4.8k 行 C）
