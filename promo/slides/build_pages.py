@@ -4,14 +4,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
-BG = "rgb(9,10,12)"
-PANEL = "rgb(20,23,27)"
-INK = "rgb(247,248,250)"
-SUB = "rgb(150,158,168)"
-DIM = "rgb(110,118,128)"
-TEAL = "rgb(52,211,190)"
-ROSE = "rgb(245,118,146)"
-LINE = "rgba(255,255,255,0.14)"
+BG = "rgb(247,245,241)"
+PANEL = "rgb(253,251,247)"
+INK = "rgb(26,24,21)"
+SUB = "rgb(92,86,78)"
+DIM = "rgb(142,134,123)"
+ACCENT = "rgb(196,72,42)"
+UP = "rgb(22,104,79)"
+ROSE = "rgb(154,58,50)"
+LINE = "rgba(26,24,21,0.18)"
 FONT = "思源黑体"
 
 IMG = {
@@ -43,7 +44,7 @@ def hline(x1, x2, y, color=LINE, w=1):
     return f'<line startX="{x1}" startY="{y}" endX="{x2}" endY="{y}"><border color="{color}" width="{w}"/></line>'
 
 
-def arrow(x1, y1, x2, y2, color="rgba(255,255,255,0.28)"):
+def arrow(x1, y1, x2, y2, color="rgba(26,24,21,0.42)"):
     return (f'<line startX="{x1}" startY="{y1}" endX="{x2}" endY="{y2}">'
             f'<border color="{color}" width="1"/>'
             f'<endArrow type="arrow" widthScale="sm" heightScale="sm"/></line>')
@@ -61,10 +62,10 @@ def slide(data, bg=BG, note=None):
 
 
 def page_no(n):
-    return txt(846, 496, 60, 20, [f"{n:02d} / 10"], 14, DIM, align="right", spacing="multiple:1.0")
+    return txt(846, 496, 60, 20, [f"{n:02d} / 07"], 14, DIM, align="right", spacing="multiple:1.0")
 
 
-def eyebrow(text, y=56, color=TEAL):
+def eyebrow(text, y=56, color=ACCENT):
     return txt(60, y, 500, 20, [text], 14, color, ls=2, spacing="multiple:1.0")
 
 
@@ -74,11 +75,11 @@ pages = []
 pages.append(slide([
     eyebrow("OPEN SOURCE FIRMWARE  ·  ESP32-S3", 92),
     txt(60, 126, 150, 90, ["圆盯"], 54, INK, bold=True, spacing="multiple:1.1", ls=6),
-    txt(184, 154, 260, 30, ["DotWatch"], 22, TEAL, spacing="multiple:1.0", ls=1),
-    txt(60, 214, 470, 34, ["把一块 1.75 英寸圆屏", "放上桌当看盘窗口"], 21, "rgb(198,204,212)", spacing="multiple:1.5"),
+    txt(184, 154, 260, 30, ["DotWatch"], 22, ACCENT, spacing="multiple:1.0", ls=1),
+    txt(60, 214, 470, 34, ["把一块 1.75 英寸圆屏", "放上桌当看盘窗口"], 21, "rgb(92,86,78)", spacing="multiple:1.5"),
     hline(60, 500, 314),
     txt(60, 334, 470, 90, ["A 股 / 美股自选、分钟走势、个股新闻，", "外加本地增强的涨跌提醒。"], 16, SUB, spacing="multiple:1.8"),
-    txt(60, 452, 470, 22, ["github.com/rhino918/XiaoQi-Stock-Assistant"], 14, TEAL, spacing="multiple:1.0"),
+    txt(60, 452, 470, 22, ["github.com/rhino918/XiaoQi-Stock-Assistant"], 14, ACCENT, spacing="multiple:1.0"),
     img(IMG["hero"], 556, 96, 344, 320),
 ], note=[
     "圆盯 DotWatch，是把微雪 1.75 英寸圆屏开发板做成的一台桌面看盘设备。",
@@ -96,9 +97,9 @@ hw = [
 items = []
 y = 168
 for k, v in hw:
-    items.append(txt(60, y, 420, 20, [k], 14, TEAL, ls=1, spacing="multiple:1.0"))
+    items.append(txt(60, y, 420, 20, [k], 14, ACCENT, ls=1, spacing="multiple:1.0"))
     items.append(txt(60, y + 24, 440, 26, [v], 17, INK, spacing="multiple:1.0"))
-    items.append(hline(60, 500, y + 60, "rgba(255,255,255,0.08)"))
+    items.append(hline(60, 500, y + 60, "rgba(26,24,21,0.08)"))
     y += 74
 pages.append(slide([
     txt(60, 52, 700, 44, ["一块 466×466 的圆屏，装进桌面"], 34, INK, bold=True, spacing="multiple:1.1"),
@@ -126,7 +127,7 @@ pages.append(slide([
     txt(60, 52, 800, 44, ["自选、走势、新闻，一屏到底"], 34, INK, bold=True, spacing="multiple:1.1"),
     txt(60, 100, 720, 24, ["同一块屏，三种画面靠滑动和点击切换，不需要手机配合。"], 15, SUB, spacing="multiple:1.2"),
     *tri,
-    hline(60, 900, 448, "rgba(255,255,255,0.08)"),
+    hline(60, 900, 448, "rgba(26,24,21,0.08)"),
     txt(60, 462, 780, 22, ["实机照片：所拍界面为开源版，行情与新闻为拍摄时内容。"], 14, DIM, spacing="multiple:1.0"),
     page_no(3),
 ], note=[
@@ -145,7 +146,7 @@ steps = [
 it = []
 y = 158
 for i, (k, v) in enumerate(steps, start=1):
-    it.append(txt(60, y, 30, 24, [f"{i}"], 15, TEAL, spacing="multiple:1.0"))
+    it.append(txt(60, y, 30, 24, [f"{i}"], 15, ACCENT, spacing="multiple:1.0"))
     it.append(txt(94, y - 2, 380, 26, [k], 18, INK, bold=True, spacing="multiple:1.1"))
     it.append(txt(94, y + 26, 400, 24, [v], 14, SUB, spacing="multiple:1.4"))
     y += 78
@@ -169,8 +170,8 @@ chain = [
     txt(76, 244, 150, 22, ["东方财富 · 分钟 K"], 14, INK, spacing="multiple:1.0"),
     rect(60, 298, 178, 54, PANEL, LINE, 10),
     txt(76, 314, 150, 22, ["新浪 · A 股分时"], 14, INK, spacing="multiple:1.0"),
-    rect(330, 196, 180, 118, "rgba(52,211,190,0.10)", "rgba(52,211,190,0.45)", 12),
-    txt(342, 224, 156, 60, ["设备内解析", "4 秒刷新一轮"], 15, TEAL, align="center", spacing="multiple:1.5"),
+    rect(330, 196, 180, 118, "rgba(196,72,42,0.08)", "rgba(196,72,42,0.42)", 12),
+    txt(342, 224, 156, 60, ["设备内解析", "4 秒刷新一轮"], 15, ACCENT, align="center", spacing="multiple:1.5"),
     rect(596, 196, 160, 118, PANEL, LINE, 12),
     txt(608, 224, 136, 60, ["圆屏渲染", "466×466"], 15, INK, align="center", spacing="multiple:1.5"),
     arrow(238, 185, 330, 232),
@@ -182,7 +183,7 @@ pages.append(slide([
     txt(60, 52, 860, 44, ["行情从三个公开接口进来，落在一块圆屏上"], 32, INK, bold=True, spacing="multiple:1.1"),
     txt(60, 100, 760, 24, ["报价、分钟 K、新闻各走各的接口，设备端只做解析和渲染。"], 15, SUB, spacing="multiple:1.2"),
     *chain,
-    hline(60, 900, 412, "rgba(255,255,255,0.08)"),
+    hline(60, 900, 412, "rgba(26,24,21,0.08)"),
     txt(60, 426, 840, 60, [
         "接口内容、更新频率和可用范围由数据服务方决定；某一个不可用时，代码里按顺序换下一个。",
         "本项目不提供行情数据授权，商用前需自行核实并取得所需授权。",
@@ -204,14 +205,14 @@ pages.append(slide([
     txt(60, 278, 500, 44, ["价格穿过上限或下限，响两声提示音，顶部弹出提示，然后把提醒清掉。"], 15, SUB, spacing="multiple:1.6"),
     txt(60, 334, 500, 26, ["不打扰正常看盘"], 18, INK, bold=True, spacing="multiple:1.1"),
     txt(60, 366, 500, 44, ["提示只响一次，不会反复刷屏；清除和返回都在同一页完成。"], 15, SUB, spacing="multiple:1.6"),
-    rect(636, 132, 264, 258, PANEL, "rgba(255,255,255,0.16)", 16),
+    rect(636, 132, 264, 258, PANEL, "rgba(26,24,21,0.16)", 16),
     txt(652, 154, 232, 24, ["涨跌提醒"], 16, INK, align="center", spacing="multiple:1.0"),
     txt(652, 182, 232, 22, ["贵州茅台 · 600519"], 14, SUB, align="center", spacing="multiple:1.0"),
     txt(652, 212, 232, 40, ["1531.00"], 30, INK, align="center", spacing="multiple:1.0"),
-    txt(652, 266, 232, 22, ["涨破 1560.00"], 14, TEAL, align="center", spacing="multiple:1.0"),
+    txt(652, 266, 232, 22, ["涨破 1560.00"], 14, UP, align="center", spacing="multiple:1.0"),
     txt(652, 296, 232, 22, ["跌破 1490.00"], 14, ROSE, align="center", spacing="multiple:1.0"),
-    hline(660, 876, 334, "rgba(255,255,255,0.10)"),
-    txt(652, 346, 232, 22, ["到价响铃，只提醒一次"], 14, DIM, align="center", spacing="multiple:1.0"),
+    hline(660, 876, 334, "rgba(26,24,21,0.10)"),
+    txt(652, 346, 232, 22, ["到价响铃，只提醒一次"], 14, SUB, align="center", spacing="multiple:1.0"),
     txt(636, 400, 264, 22, ["界面示意，非实机截图"], 14, DIM, align="center", spacing="multiple:1.0"),
 ], note=[
     "这是我在这台设备上自己加的功能，开源版原来没有。",
@@ -227,13 +228,13 @@ rows = [
     ("srmodels.bin", "0x810000"),
     ("ota_data_initial.bin", "0xb10000"),
 ]
-trs = ['<tr height="34"><td><fill><fillColor color="rgba(255,255,255,0.06)"/></fill>'
-       f'<content fontSize="14" fontFamily="{FONT}" color="{SUB}" bold="true"><p>镜像</p></content></td>'
-       '<td><fill><fillColor color="rgba(255,255,255,0.06)"/></fill>'
-       f'<content fontSize="14" fontFamily="{FONT}" color="{SUB}" bold="true" textAlign="right"><p>地址</p></content></td></tr>']
+trs = ['<tr height="34"><td><fill><fillColor color="rgb(238,232,222)"/></fill>'
+       f'<content fontSize="14" fontFamily="{FONT}" color="{INK}" bold="true"><p>镜像</p></content></td>'
+       '<td><fill><fillColor color="rgb(238,232,222)"/></fill>'
+       f'<content fontSize="14" fontFamily="{FONT}" color="{INK}" bold="true" textAlign="right"><p>地址</p></content></td></tr>']
 for name, addr in rows:
     trs.append(f'<tr height="32"><td><content fontSize="14" fontFamily="{FONT}" color="{INK}" textAlign="left"><p>{name}</p></content></td>'
-               f'<td><content fontSize="14" fontFamily="{FONT}" color="{TEAL}" textAlign="right"><p>{addr}</p></content></td></tr>')
+               f'<td><content fontSize="14" fontFamily="{FONT}" color="{ACCENT}" textAlign="right"><p>{addr}</p></content></td></tr>')
 table = ('<table topLeftX="560" topLeftY="168" width="340" height="196">'
          '<colgroup><col width="232"/><col/></colgroup>' + "".join(trs) + "</table>")
 build = [
@@ -244,7 +245,7 @@ build = [
 bi = []
 y = 168
 for i, k, v in build:
-    bi.append(txt(60, y, 26, 24, [i], 15, TEAL, spacing="multiple:1.0"))
+    bi.append(txt(60, y, 26, 24, [i], 15, ACCENT, spacing="multiple:1.0"))
     bi.append(txt(90, y - 2, 420, 26, [k], 17, INK, bold=True, spacing="multiple:1.1"))
     bi.append(txt(90, y + 26, 440, 24, [v], 14, SUB, spacing="multiple:1.4"))
     y += 74
@@ -263,7 +264,7 @@ pages.append(slide([
 
 # 08 实机验证
 kpis = [
-    ("7.8 MB", "可用内存 heap", TEAL),
+    ("7.8 MB", "可用内存 heap", ACCENT),
     ("7.6 MB", "PSRAM 可用", INK),
     ("466×466", "触控自检通过", INK),
     ("-57 dBm", "Wi-Fi 信号", INK),
@@ -271,15 +272,15 @@ kpis = [
 kp = []
 x = 60
 for big, label, color in kpis:
-    kp.append(rect(x, 152, 196, 96, PANEL, "rgba(255,255,255,0.10)", 10))
+    kp.append(rect(x, 152, 196, 96, PANEL, "rgba(26,24,21,0.10)", 10))
     kp.append(txt(x + 16, 170, 170, 34, [big], 26, color, spacing="multiple:1.0"))
     kp.append(txt(x + 16, 208, 170, 22, [label], 14, SUB, spacing="multiple:1.0"))
     x += 212
 
 check = [
-    ("腾讯实时报价", "A 股与美股均返回", TEAL),
-    ("东财日 K", "单股与三股同屏", TEAL),
-    ("新浪 A 股分时", "分钟点完整", TEAL),
+    ("腾讯实时报价", "A 股与美股均返回", UP),
+    ("东财日 K", "单股与三股同屏", UP),
+    ("新浪 A 股分时", "分钟点完整", UP),
     ("东财美股分钟 K", "服务端空回复，已换分时兜底", ROSE),
 ]
 ck = []
@@ -287,13 +288,13 @@ y = 300
 for name, result, color in check:
     ck.append(txt(60, y, 260, 22, [name], 15, INK, spacing="multiple:1.0"))
     ck.append(txt(330, y, 560, 22, [result], 15, color, spacing="multiple:1.0"))
-    ck.append(hline(60, 900, y + 34, "rgba(255,255,255,0.08)"))
+    ck.append(hline(60, 900, y + 34, "rgba(26,24,21,0.08)"))
     y += 46
 pages.append(slide([
     txt(60, 52, 800, 44, ["接上电就能跑，掉链子的接口也补上了"], 32, INK, bold=True, spacing="multiple:1.1"),
     txt(60, 100, 820, 24, ["以下为本机实机测量与接口实测，测量时间为 2026-12-24。"], 15, SUB, spacing="multiple:1.2"),
     *kp,
-    txt(60, 268, 400, 22, ["接口实测"], 14, TEAL, ls=1, spacing="multiple:1.0"),
+    txt(60, 268, 400, 22, ["接口实测"], 14, ACCENT, ls=1, spacing="multiple:1.0"),
     *ck,
     page_no(8),
 ], note=[
@@ -312,9 +313,9 @@ facts = [
 fx = []
 y = 152
 for k, v in facts:
-    fx.append(txt(60, y, 60, 24, [k], 15, TEAL, spacing="multiple:1.0"))
+    fx.append(txt(60, y, 60, 24, [k], 15, ACCENT, spacing="multiple:1.0"))
     fx.append(txt(132, y, 768, 54, [v], 15, SUB, spacing="multiple:1.6"))
-    fx.append(hline(60, 900, y + 62, "rgba(255,255,255,0.08)"))
+    fx.append(hline(60, 900, y + 62, "rgba(26,24,21,0.08)"))
     y += 82
 pages.append(slide([
     txt(60, 52, 800, 44, ["能做什么、不能做什么，先说清楚"], 34, INK, bold=True, spacing="multiple:1.1"),
@@ -333,9 +334,9 @@ pages.append(slide([
     txt(60, 132, 820, 90, ["开源、可改、可烧"], 52, INK, bold=True, spacing="multiple:1.1"),
     txt(60, 232, 540, 80, ["仓库里有完整固件、构建脚本和烧录手册；", "换一块同型号的板子，照着手册就能复现。"], 16, SUB, spacing="multiple:1.7"),
     hline(60, 500, 320),
-    txt(60, 340, 500, 24, ["代码仓库"], 14, TEAL, ls=1, spacing="multiple:1.0"),
+    txt(60, 340, 500, 24, ["代码仓库"], 14, ACCENT, ls=1, spacing="multiple:1.0"),
     txt(60, 368, 520, 26, ["github.com/rhino918/XiaoQi-Stock-Assistant"], 16, INK, spacing="multiple:1.0"),
-    txt(60, 404, 500, 24, ["硬件型号"], 14, TEAL, ls=1, spacing="multiple:1.0"),
+    txt(60, 404, 500, 24, ["硬件型号"], 14, ACCENT, ls=1, spacing="multiple:1.0"),
     txt(60, 432, 520, 26, ["微雪 ESP32-S3-Touch-AMOLED-1.75C（32 MB Flash）"], 16, INK, spacing="multiple:1.0"),
     img(IMG["list"], 640, 150, 240, 240, "ellipse"),
 ], note=[
