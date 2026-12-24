@@ -280,6 +280,7 @@ pages.append(slide([
     txt(60, 368, 520, 26, ["github.com/jinjieqqq2016/XiaoQi-Stock-Assistant"], 16, INK, spacing="multiple:1.0"),
     txt(60, 404, 500, 24, ["硬件型号"], 14, ACCENT, ls=1, spacing="multiple:1.0"),
     txt(60, 432, 520, 26, ["微雪 ESP32-S3-Touch-AMOLED-1.75C（32 MB Flash）"], 16, INK, spacing="multiple:1.0"),
+    txt(60, 468, 520, 22, ["仓库名沿用上游，产品与固件品牌为圆盯 DotWatch"], 14, DIM, spacing="multiple:1.0"),
     img(IMG["list"], 640, 150, 240, 240),
     page_no(8),
 ], note=[

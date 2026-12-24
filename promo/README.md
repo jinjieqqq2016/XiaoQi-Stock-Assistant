@@ -1,7 +1,7 @@
 # 宣传材料（圆盯 DotWatch）
 
 本目录是这台设备的对外宣传物料：**定稿文案见 [`宣传册.md`](宣传册.md)**，另有真实截图、朋友圈图、宣传幻灯片。
-仓库地址（宣传物料统一使用）：<https://github.com/jinjieqqq2016/XiaoQi-Stock-Assistant>
+仓库地址（宣传物料统一使用）：<https://github.com/jinjieqqq2016/XiaoQi-Stock-Assistant> —— 仓库名沿用上游 `XiaoQi-Stock-Assistant`，产品与固件品牌统一为 **圆盯 DotWatch**；物料里写地址时可注明「仓库名沿用上游」。
 
 ## 1. 真实截图 `screenshots/`
 

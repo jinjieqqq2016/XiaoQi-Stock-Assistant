@@ -108,6 +108,9 @@ def hero_card():
         d.text((cx - d.textlength(text, font=font(32)) / 2, y), text, font=font(32), fill=color)
         d.text((cx - d.textlength(label, font=font(19, W3)) / 2, y + 52), label, font=font(19, W3), fill=DIM)
 
+    repo = "github.com/jinjieqqq2016/XiaoQi-Stock-Assistant"
+    d.text(((W - d.textlength(repo, font=font(21, W3))) / 2, 1332), repo, font=font(21, W3), fill=TEAL)
+
     d.line([(150, 1372), (W - 150, 1372)], fill=(255, 255, 255, 24), width=1)
     foot = "ESP32-S3-Touch-AMOLED-1.75C  ·  466×466  ·  Apache-2.0"
     d.text(((W - d.textlength(foot, font=font(21, W3))) / 2, 1396), foot, font=font(21, W3), fill=(116, 124, 134))
@@ -148,10 +151,12 @@ def feature_square():
     tag = "开源固件 · 可自行编译烧录 · 配网和自选在手机网页上改"
     d.text(((W - d.textlength(tag, font=font(22, W3))) / 2, 866), tag, font=font(22, W3), fill=DIM)
     repo = "github.com/jinjieqqq2016/XiaoQi-Stock-Assistant"
-    d.text(((W - d.textlength(repo, font=font(23, W3))) / 2, 910), repo, font=font(23, W3), fill=TEAL)
+    d.text(((W - d.textlength(repo, font=font(23, W3))) / 2, 904), repo, font=font(23, W3), fill=TEAL)
+    note = "仓库名沿用上游  ·  产品与固件品牌：圆盯 DotWatch"
+    d.text(((W - d.textlength(note, font=font(17, W3))) / 2, 940), note, font=font(17, W3), fill=DIM)
 
     disclaimer = "行情数据来自第三方公开接口 · 仅供个人参考，不构成投资建议"
-    d.text(((W - d.textlength(disclaimer, font=font(18, W3))) / 2, 966), disclaimer, font=font(18, W3), fill=(96, 104, 114))
+    d.text(((W - d.textlength(disclaimer, font=font(18, W3))) / 2, 982), disclaimer, font=font(18, W3), fill=(96, 104, 114))
 
     path = OUT / "朋友圈-功能方图.png"
     img.convert("RGB").save(path)
