@@ -1,0 +1,703 @@
+<presentation id="Z8xNsEogtlthbxd6ssucUbPynkh" xmlns="https://www.larkoffice.com/sml/2.0" width="960" height="540">
+  <title>圆盯 DotWatch · 产品宣传</title>
+  <theme>
+    <textStyles>
+      <headline fontColor="rgba(31, 35, 41, 1)"/>
+      <sub-headline fontColor="rgba(31, 35, 41, 1)"/>
+      <body fontColor="rgba(31, 35, 41, 1)"/>
+      <caption fontColor="rgba(155, 158, 162, 1)" fontSize="14"/>
+    </textStyles>
+  </theme>
+  <slide id="pee">
+    <style>
+      <fill id="fee">
+        <fillColor color="rgba(247, 245, 241, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="500" height="20" topLeftX="60" topLeftY="92" type="text" id="bPA">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" lineSpacing="multiple:1" letterSpacing="2" textAlign="left">
+          <p>OPEN SOURCE FIRMWARE · ESP32-S3</p>
+        </content>
+      </shape>
+      <shape width="150" height="90" topLeftX="60" topLeftY="126" type="text" id="bPa">
+        <content verticalAlign="top" fontSize="54" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" letterSpacing="6" textAlign="left">
+          <p>圆盯</p>
+        </content>
+      </shape>
+      <shape width="260" height="30" topLeftX="184" topLeftY="154" type="text" id="bPU">
+        <content verticalAlign="top" fontSize="22" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" lineSpacing="multiple:1" letterSpacing="1" textAlign="left">
+          <p>DotWatch</p>
+        </content>
+      </shape>
+      <shape width="470" height="34" topLeftX="60" topLeftY="214" type="text" id="bPX">
+        <content verticalAlign="top" fontSize="21" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" textAlign="left">
+          <p>把一块 1.75 英寸圆屏</p>
+          <p>放上桌当看盘窗口</p>
+        </content>
+      </shape>
+      <line id="bPI" startX="60" startY="314" endX="500.001136362169" endY="314">
+        <border color="rgba(26, 24, 21, 0.18)" width="1"/>
+      </line>
+      <shape width="470" height="90" topLeftX="60" topLeftY="334" type="text" id="bPF">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.8" textAlign="left">
+          <p>A 股 / 美股自选、分钟走势、个股新闻，</p>
+          <p>外加本地增强的涨跌提醒。</p>
+        </content>
+      </shape>
+      <shape width="470" height="22" topLeftX="60" topLeftY="452" type="text" id="bPx">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>github.com/rhino918/XiaoQi-Stock-Assistant</p>
+        </content>
+      </shape>
+      <img id="bPs" src="HtdbbORJ1odSiOxFmXbcNcBunEf" width="344" height="320" topLeftX="556" topLeftY="96">
+        <crop type="rect" leftOffset="0" rightOffset="0" topOffset="0.15942028985510603" bottomOffset="0.1594202898550634"/>
+      </img>
+    </data>
+    <note id="bvs">
+      <content>
+        <p>圆盯 DotWatch，是把微雪 1.75 英寸圆屏开发板做成的一台桌面看盘设备。</p>
+        <p>它不依赖手机：连上 Wi-Fi 之后，自选、走势、新闻都在屏上完成。</p>
+        <p>固件是开源的，仓库里有完整代码、构建脚本和烧录说明。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="peE">
+    <style>
+      <fill id="feE">
+        <fillColor color="rgba(247, 245, 241, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="700" height="44" topLeftX="60" topLeftY="52" type="text" id="bPw">
+        <content verticalAlign="top" fontSize="34" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+          <p>一块 466×466 的圆屏，装进桌面</p>
+        </content>
+      </shape>
+      <shape width="620" height="24" topLeftX="60" topLeftY="100" type="text" id="bPG">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.2" textAlign="left">
+          <p>硬件是微雪 ESP32-S3-Touch-AMOLED-1.75C，软件全部跑在这块片上。</p>
+        </content>
+      </shape>
+      <shape width="420" height="20" topLeftX="60" topLeftY="168" type="text" id="bPJ">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" lineSpacing="multiple:1" letterSpacing="1" textAlign="left">
+          <p>屏幕</p>
+        </content>
+      </shape>
+      <shape width="440" height="26" topLeftX="60" topLeftY="192" type="text" id="bPu">
+        <content verticalAlign="top" fontSize="17" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>466 × 466 AMOLED，CO5300 驱动</p>
+        </content>
+      </shape>
+      <line id="bPd" startX="60" startY="228" endX="500.001136362169" endY="228">
+        <border color="rgba(26, 24, 21, 0.08)" width="1"/>
+      </line>
+      <shape width="420" height="20" topLeftX="60" topLeftY="242" type="text" id="bPr">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" lineSpacing="multiple:1" letterSpacing="1" textAlign="left">
+          <p>主控</p>
+        </content>
+      </shape>
+      <shape width="440" height="26" topLeftX="60" topLeftY="266" type="text" id="bPB">
+        <content verticalAlign="top" fontSize="17" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>ESP32-S3，8 MB PSRAM，32 MB Flash</p>
+        </content>
+      </shape>
+      <line id="bPn" startX="60" startY="302" endX="500.001136362169" endY="302">
+        <border color="rgba(26, 24, 21, 0.08)" width="1"/>
+      </line>
+      <shape width="420" height="20" topLeftX="60" topLeftY="316" type="text" id="bPl">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" lineSpacing="multiple:1" letterSpacing="1" textAlign="left">
+          <p>交互</p>
+        </content>
+      </shape>
+      <shape width="440" height="26" topLeftX="60" topLeftY="340" type="text" id="bPp">
+        <content verticalAlign="top" fontSize="17" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>CST9217 电容触控 + 实体电源键</p>
+        </content>
+      </shape>
+      <line id="bPi" startX="60" startY="376" endX="500.001136362169" endY="376">
+        <border color="rgba(26, 24, 21, 0.08)" width="1"/>
+      </line>
+      <shape width="420" height="20" topLeftX="60" topLeftY="390" type="text" id="bPW">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" lineSpacing="multiple:1" letterSpacing="1" textAlign="left">
+          <p>音频</p>
+        </content>
+      </shape>
+      <shape width="440" height="26" topLeftX="60" topLeftY="414" type="text" id="bPR">
+        <content verticalAlign="top" fontSize="17" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>ES8311 输出 + ES7210 麦克风，AXP2101 电源管理</p>
+        </content>
+      </shape>
+      <line id="bPK" startX="60" startY="450" endX="500.001136362169" endY="450">
+        <border color="rgba(26, 24, 21, 0.08)" width="1"/>
+      </line>
+      <img id="bPE" src="AWy6bjfVeoJPO7xwbUwco0KvnDb" width="268" height="268" topLeftX="636" topLeftY="150">
+        <crop type="ellipse" leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+      </img>
+    </data>
+    <note id="bOx">
+      <content>
+        <p>设备本体就是一块圆屏开发板，屏幕 466×466，AMOLED 面板。</p>
+        <p>主控是 ESP32-S3，8 MB PSRAM 加 32 MB Flash，跑界面和联网都够。</p>
+        <p>触摸用 CST9217，另外保留一个实体电源键做时钟切换。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pel">
+    <style>
+      <fill id="fel">
+        <fillColor color="rgba(247, 245, 241, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="800" height="44" topLeftX="60" topLeftY="52" type="text" id="bTY">
+        <content verticalAlign="top" fontSize="34" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+          <p>自选、走势、新闻，一屏到底</p>
+        </content>
+      </shape>
+      <shape width="720" height="24" topLeftX="60" topLeftY="100" type="text" id="bTM">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.2" textAlign="left">
+          <p>同一块屏，三种画面靠滑动和点击切换，不需要手机配合。</p>
+        </content>
+      </shape>
+      <img id="bTQ" src="M4ICbzd2PoknbSxpiDgcTLIenie" width="200" height="200" topLeftX="120" topLeftY="148">
+        <crop type="ellipse" leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+      </img>
+      <shape width="200" height="26" topLeftX="120" topLeftY="362" type="text" id="bTZ">
+        <content verticalAlign="top" fontSize="19" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" lineSpacing="multiple:1.1" textAlign="center">
+          <p>1 分钟 K 线</p>
+        </content>
+      </shape>
+      <shape width="200" height="22" topLeftX="120" topLeftY="394" type="text" id="bTN">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.1" textAlign="center">
+          <p>日线 / 三股同屏</p>
+        </content>
+      </shape>
+      <img id="bTO" src="SHBwb5mN9oKzMvxKl37cVT2Nn6g" width="200" height="200" topLeftX="380" topLeftY="148">
+        <crop type="ellipse" leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+      </img>
+      <shape width="200" height="26" topLeftX="380" topLeftY="362" type="text" id="bTT">
+        <content verticalAlign="top" fontSize="19" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" lineSpacing="multiple:1.1" textAlign="center">
+          <p>个股新闻</p>
+        </content>
+      </shape>
+      <shape width="200" height="22" topLeftX="380" topLeftY="394" type="text" id="bTe">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.1" textAlign="center">
+          <p>标题 · 来源 · 摘要</p>
+        </content>
+      </shape>
+      <img id="bTv" src="KoWXbarbeo6y01xlkyJcoJQunGh" width="200" height="200" topLeftX="640" topLeftY="148">
+        <crop type="ellipse" leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+      </img>
+      <shape width="200" height="26" topLeftX="640" topLeftY="362" type="text" id="bTP">
+        <content verticalAlign="top" fontSize="19" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" lineSpacing="multiple:1.1" textAlign="center">
+          <p>待机时钟</p>
+        </content>
+      </shape>
+      <shape width="200" height="22" topLeftX="640" topLeftY="394" type="text" id="bTy">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.1" textAlign="center">
+          <p>短按电源键切换</p>
+        </content>
+      </shape>
+      <line id="bTV" startX="60" startY="448" endX="900.0005952378843" endY="448">
+        <border color="rgba(26, 24, 21, 0.08)" width="1"/>
+      </line>
+      <shape width="780" height="22" topLeftX="60" topLeftY="462" type="text" id="bTq">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(142, 134, 123, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>实机照片：所拍界面为开源版，行情与新闻为拍摄时内容。</p>
+        </content>
+      </shape>
+      <shape width="60" height="20" topLeftX="846" topLeftY="496" type="text" id="bTL">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(142, 134, 123, 1)" lineSpacing="multiple:1" textAlign="right">
+          <p>03 / 07</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bOJ">
+      <content>
+        <p>左边是分钟 K 线，可以看单只，也可以把三只放在同一屏对比。</p>
+        <p>中间是个股新闻，上下滑动看标题和来源，点开看摘要。</p>
+        <p>右边是待机时钟，短按电源键就切过去，放着当桌面钟。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pen">
+    <style>
+      <fill id="fen">
+        <fillColor color="rgba(247, 245, 241, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="700" height="44" topLeftX="60" topLeftY="52" type="text" id="bTH">
+        <content verticalAlign="top" fontSize="34" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+          <p>摸两下就会用</p>
+        </content>
+      </shape>
+      <shape width="700" height="24" topLeftX="60" topLeftY="100" type="text" id="bTk">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.2" textAlign="left">
+          <p>屏幕上没有菜单层级，操作都在当前画面完成。</p>
+        </content>
+      </shape>
+      <shape width="30" height="24" topLeftX="60" topLeftY="158" type="text" id="bTf">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>1</p>
+        </content>
+      </shape>
+      <shape width="380" height="26" topLeftX="94" topLeftY="156" type="text" id="bTS">
+        <content verticalAlign="top" fontSize="18" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+          <p>左右滑动</p>
+        </content>
+      </shape>
+      <shape width="400" height="24" topLeftX="94" topLeftY="184" type="text" id="bTt">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p>在自选股之间翻页，最多 20 只</p>
+        </content>
+      </shape>
+      <shape width="30" height="24" topLeftX="60" topLeftY="236" type="text" id="bTb">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>2</p>
+        </content>
+      </shape>
+      <shape width="380" height="26" topLeftX="94" topLeftY="234" type="text" id="bTm">
+        <content verticalAlign="top" fontSize="18" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+          <p>点开个股</p>
+        </content>
+      </shape>
+      <shape width="400" height="24" topLeftX="94" topLeftY="262" type="text" id="bTh">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p>进入分钟走势，可加自选、看新闻</p>
+        </content>
+      </shape>
+      <shape width="30" height="24" topLeftX="60" topLeftY="314" type="text" id="bTF">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>3</p>
+        </content>
+      </shape>
+      <shape width="380" height="26" topLeftX="94" topLeftY="312" type="text" id="bTD">
+        <content verticalAlign="top" fontSize="18" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+          <p>短按电源键</p>
+        </content>
+      </shape>
+      <shape width="400" height="24" topLeftX="94" topLeftY="340" type="text" id="bTg">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p>切到待机时钟，再按回到行情</p>
+        </content>
+      </shape>
+      <shape width="30" height="24" topLeftX="60" topLeftY="392" type="text" id="bTC">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>4</p>
+        </content>
+      </shape>
+      <shape width="380" height="26" topLeftX="94" topLeftY="390" type="text" id="bTj">
+        <content verticalAlign="top" fontSize="18" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+          <p>手机网页配网</p>
+        </content>
+      </shape>
+      <shape width="400" height="24" topLeftX="94" topLeftY="418" type="text" id="bTo">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p>同一热点下改 Wi-Fi、改自选、调亮度和音量</p>
+        </content>
+      </shape>
+      <img id="bTc" src="KoWXbarbeo6y01xlkyJcoJQunGh" width="230" height="230" topLeftX="676" topLeftY="150">
+        <crop type="ellipse" leftOffset="0" rightOffset="0" topOffset="0" bottomOffset="0"/>
+      </img>
+      <shape width="300" height="44" topLeftX="636" topLeftY="396" type="text" id="bTz">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" textAlign="center">
+          <p>设备会自己开热点</p>
+          <p>手机连上去就能改设置</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bOc">
+      <content>
+        <p>交互只有四件事：左右滑、点开个股、按电源键、用手机网页改设置。</p>
+        <p>第一次配网时设备会开一个热点，屏幕上有密码，手机连上就能改。</p>
+        <p>亮度和音量也在网页里调，不用在圆屏上翻菜单。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="peJ">
+    <style>
+      <fill id="feJ">
+        <fillColor color="rgba(247, 245, 241, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="860" height="44" topLeftX="60" topLeftY="52" type="text" id="bTU">
+        <content verticalAlign="top" fontSize="32" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+          <p>行情从三个公开接口进来，落在一块圆屏上</p>
+        </content>
+      </shape>
+      <shape width="760" height="24" topLeftX="60" topLeftY="100" type="text" id="bTA">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.2" textAlign="left">
+          <p>报价、分钟 K、新闻各走各的接口，设备端只做解析和渲染。</p>
+        </content>
+      </shape>
+      <shape width="178" height="54" topLeftX="60" topLeftY="158" presetHandlers="10" type="rect" id="bTl">
+        <fill>
+          <fillColor color="rgba(253, 251, 247, 1)"/>
+        </fill>
+        <border color="rgba(26, 24, 21, 0.18)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="150" height="22" topLeftX="76" topLeftY="174" type="text" id="bTp">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>腾讯 · 实时报价</p>
+        </content>
+      </shape>
+      <shape width="178" height="54" topLeftX="60" topLeftY="228" presetHandlers="10" type="rect" id="bTi">
+        <fill>
+          <fillColor color="rgba(253, 251, 247, 1)"/>
+        </fill>
+        <border color="rgba(26, 24, 21, 0.18)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="150" height="22" topLeftX="76" topLeftY="244" type="text" id="bTx">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>东方财富 · 分钟 K</p>
+        </content>
+      </shape>
+      <shape width="178" height="54" topLeftX="60" topLeftY="298" presetHandlers="10" type="rect" id="bTI">
+        <fill>
+          <fillColor color="rgba(253, 251, 247, 1)"/>
+        </fill>
+        <border color="rgba(26, 24, 21, 0.18)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="150" height="22" topLeftX="76" topLeftY="314" type="text" id="bTW">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>新浪 · A 股分时</p>
+        </content>
+      </shape>
+      <shape width="180" height="118" topLeftX="330" topLeftY="196" presetHandlers="12" type="rect" id="bTR">
+        <fill>
+          <fillColor color="rgba(196, 72, 42, 0.08)"/>
+        </fill>
+        <border color="rgba(196, 72, 42, 0.42)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="156" height="60" topLeftX="342" topLeftY="224" type="text" id="bTK">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" textAlign="center">
+          <p>设备内解析</p>
+          <p>4 秒刷新一轮</p>
+        </content>
+      </shape>
+      <shape width="160" height="118" topLeftX="596" topLeftY="196" presetHandlers="12" type="rect" id="bTa">
+        <fill>
+          <fillColor color="rgba(253, 251, 247, 1)"/>
+        </fill>
+        <border color="rgba(26, 24, 21, 0.18)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="136" height="60" topLeftX="608" topLeftY="224" type="text" id="bTX">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" textAlign="center">
+          <p>圆屏渲染</p>
+          <p>466×466</p>
+        </content>
+      </shape>
+      <line id="bTw" startX="238" startY="185" endX="330.004309840023" endY="232.0022017660987">
+        <border color="rgba(26, 24, 21, 0.42)" width="1"/>
+        <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+      </line>
+      <line id="bTG" startX="238" startY="255" endX="330.00543462209174" endY="255">
+        <border color="rgba(26, 24, 21, 0.42)" width="1"/>
+        <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+      </line>
+      <line id="bTJ" startX="238" startY="325" endX="330.0043098400229" endY="277.9977982339013">
+        <border color="rgba(26, 24, 21, 0.42)" width="1"/>
+        <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+      </line>
+      <line id="bTs" startX="510" startY="255" endX="596.0058137569781" endY="255">
+        <border color="rgba(26, 24, 21, 0.42)" width="1"/>
+        <endArrow type="arrow" widthScale="sm" heightScale="sm"/>
+      </line>
+      <line id="bTd" startX="60" startY="412" endX="900.0005952378843" endY="412">
+        <border color="rgba(26, 24, 21, 0.08)" width="1"/>
+      </line>
+      <shape width="840" height="60" topLeftX="60" topLeftY="426" type="text" id="bTr">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(142, 134, 123, 1)" textAlign="left">
+          <p>接口内容、更新频率和可用范围由数据服务方决定；某一个不可用时，代码里按顺序换下一个。</p>
+          <p>本项目不提供行情数据授权，商用前需自行核实并取得所需授权。</p>
+        </content>
+      </shape>
+      <shape width="60" height="20" topLeftX="846" topLeftY="496" type="text" id="bTB">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(142, 134, 123, 1)" lineSpacing="multiple:1" textAlign="right">
+          <p>05 / 07</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bMb">
+      <content>
+        <p>报价走腾讯，分钟 K 走东方财富，A 股分时走新浪。</p>
+        <p>设备端四秒刷一次，解析完直接画在屏上，中间没有服务器。</p>
+        <p>接口是第三方的，可用性不由我们控制，所以代码里按顺序准备了下一条路。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pek">
+    <style>
+      <fill id="fek">
+        <fillColor color="rgba(247, 245, 241, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="720" height="44" topLeftX="60" topLeftY="52" type="text" id="bTE">
+        <content verticalAlign="top" fontSize="32" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+          <p>本地增强：到价提醒，不用一直盯屏</p>
+        </content>
+      </shape>
+      <shape width="560" height="24" topLeftX="60" topLeftY="100" type="text" id="bQM">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.2" textAlign="left">
+          <p>在开源版基础上加的一层功能，个股页多了一个「提醒」入口。</p>
+        </content>
+      </shape>
+      <shape width="500" height="26" topLeftX="60" topLeftY="158" type="text" id="bQT">
+        <content verticalAlign="top" fontSize="18" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+          <p>设上下限</p>
+        </content>
+      </shape>
+      <shape width="500" height="44" topLeftX="60" topLeftY="190" type="text" id="bQZ">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.6" textAlign="left">
+          <p>点一次 − 或 +，价格按当前价的 1% 走一步，设完即存。</p>
+        </content>
+      </shape>
+      <shape width="500" height="26" topLeftX="60" topLeftY="246" type="text" id="bTu">
+        <content verticalAlign="top" fontSize="18" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+          <p>命中就提醒一次</p>
+        </content>
+      </shape>
+      <shape width="500" height="44" topLeftX="60" topLeftY="278" type="text" id="bQO">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.6" textAlign="left">
+          <p>价格穿过上限或下限，响两声提示音，顶部弹出提示，然后把提醒清掉。</p>
+        </content>
+      </shape>
+      <shape width="500" height="26" topLeftX="60" topLeftY="334" type="text" id="bQP">
+        <content verticalAlign="top" fontSize="18" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+          <p>不打扰正常看盘</p>
+        </content>
+      </shape>
+      <shape width="500" height="44" topLeftX="60" topLeftY="366" type="text" id="bQe">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.6" textAlign="left">
+          <p>提示只响一次，不会反复刷屏；清除和返回都在同一页完成。</p>
+        </content>
+      </shape>
+      <shape width="264" height="258" topLeftX="636" topLeftY="132" presetHandlers="16" type="rect" id="bQY">
+        <fill>
+          <fillColor color="rgba(253, 251, 247, 1)"/>
+        </fill>
+        <border color="rgba(26, 24, 21, 0.16)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="232" height="24" topLeftX="652" topLeftY="154" type="text" id="bTn">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" lineSpacing="multiple:1" textAlign="center">
+          <p>涨跌提醒</p>
+        </content>
+      </shape>
+      <shape width="232" height="22" topLeftX="652" topLeftY="182" type="text" id="bQv">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1" textAlign="center">
+          <p>贵州茅台 · 600519</p>
+        </content>
+      </shape>
+      <shape width="232" height="40" topLeftX="652" topLeftY="212" type="text" id="bQq">
+        <content verticalAlign="top" fontSize="30" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" lineSpacing="multiple:1" textAlign="center">
+          <p>1531.00</p>
+        </content>
+      </shape>
+      <shape width="232" height="22" topLeftX="652" topLeftY="266" type="text" id="bQy">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(22, 104, 79, 1)" lineSpacing="multiple:1" textAlign="center">
+          <p>涨破 1560.00</p>
+        </content>
+      </shape>
+      <shape width="232" height="22" topLeftX="652" topLeftY="296" type="text" id="bQN">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(154, 58, 50, 1)" lineSpacing="multiple:1" textAlign="center">
+          <p>跌破 1490.00</p>
+        </content>
+      </shape>
+      <line id="bQV" startX="660" startY="334" endX="876.0023148024113" endY="334">
+        <border color="rgba(26, 24, 21, 0.1)" width="1"/>
+      </line>
+      <shape width="232" height="22" topLeftX="652" topLeftY="346" type="text" id="bQQ">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1" textAlign="center">
+          <p>到价响铃，只提醒一次</p>
+        </content>
+      </shape>
+      <shape width="264" height="22" topLeftX="636" topLeftY="400" type="text" id="bQL">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(142, 134, 123, 1)" lineSpacing="multiple:1" textAlign="center">
+          <p>界面示意，非实机截图</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bVM">
+      <content>
+        <p>这是我在这台设备上自己加的功能，开源版原来没有。</p>
+        <p>个股页多一个「提醒」按钮，进去可以分别设涨破和跌破的价格。</p>
+        <p>价格穿过设定的线，设备响两声提示音，屏幕顶部弹出提示，然后提醒自动清掉，不会重复打扰。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="peg">
+    <style>
+      <fill id="feg">
+        <fillColor color="rgba(247, 245, 241, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="800" height="44" topLeftX="60" topLeftY="52" type="text" id="bQF">
+        <content verticalAlign="top" fontSize="34" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+          <p>一条命令编译，五段镜像烧录</p>
+        </content>
+      </shape>
+      <shape width="840" height="24" topLeftX="60" topLeftY="100" type="text" id="bQU">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.2" textAlign="left">
+          <p>仓库里补齐了环境脚本、构建脚本和烧录脚本，换台机器也能复现。</p>
+        </content>
+      </shape>
+      <shape width="26" height="24" topLeftX="60" topLeftY="168" type="text" id="bQs">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>1</p>
+        </content>
+      </shape>
+      <shape width="420" height="26" topLeftX="90" topLeftY="166" type="text" id="bQd">
+        <content verticalAlign="top" fontSize="17" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+          <p>装好 ESP-IDF 6.0.2</p>
+        </content>
+      </shape>
+      <shape width="440" height="24" topLeftX="90" topLeftY="194" type="text" id="bQf">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p>export.sh 之后 idf.py --version 为 v6.0.2</p>
+        </content>
+      </shape>
+      <shape width="26" height="24" topLeftX="60" topLeftY="242" type="text" id="bQS">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>2</p>
+        </content>
+      </shape>
+      <shape width="420" height="26" topLeftX="90" topLeftY="240" type="text" id="bQm">
+        <content verticalAlign="top" fontSize="17" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+          <p>./scripts/build.sh</p>
+        </content>
+      </shape>
+      <shape width="440" height="24" topLeftX="90" topLeftY="268" type="text" id="bQh">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p>编译并打印产物大小与分区余量</p>
+        </content>
+      </shape>
+      <shape width="26" height="24" topLeftX="60" topLeftY="316" type="text" id="bQA">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>3</p>
+        </content>
+      </shape>
+      <shape width="420" height="26" topLeftX="90" topLeftY="314" type="text" id="bQb">
+        <content verticalAlign="top" fontSize="17" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" lineSpacing="multiple:1.1" textAlign="left">
+          <p>./scripts/flash.sh</p>
+        </content>
+      </shape>
+      <shape width="440" height="24" topLeftX="90" topLeftY="342" type="text" id="bQg">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p>按分区地址烧录，失败可退回 460800 波特率</p>
+        </content>
+      </shape>
+      <shape width="340" height="22" topLeftX="560" topLeftY="140" type="text" id="bQj">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(92, 86, 78, 1)" lineSpacing="multiple:1" textAlign="left">
+          <p>烧录地址（32 MB Flash，双 OTA 分区）</p>
+        </content>
+      </shape>
+      <table id="bQo" width="340" height="196" topLeftX="560" topLeftY="168">
+        <colgroup>
+          <col span="1" width="232"/>
+          <col span="1" width="108"/>
+        </colgroup>
+        <tr height="34">
+          <td id="bQW">
+            <fill>
+              <fillColor color="rgba(238, 232, 222, 1)"/>
+            </fill>
+            <content fontSize="14" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true">
+              <p>镜像</p>
+            </content>
+          </td>
+          <td id="bQD">
+            <fill>
+              <fillColor color="rgba(238, 232, 222, 1)"/>
+            </fill>
+            <content fontSize="14" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" bold="true" textAlign="right">
+              <p>地址</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="32">
+          <td id="bQC">
+            <content fontSize="14" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" textAlign="left">
+              <p>bootloader.bin</p>
+            </content>
+          </td>
+          <td id="bQk">
+            <content fontSize="14" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" textAlign="right">
+              <p>0x0</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="32">
+          <td id="bQx">
+            <content fontSize="14" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" textAlign="left">
+              <p>partition-table.bin</p>
+            </content>
+          </td>
+          <td id="bQa">
+            <content fontSize="14" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" textAlign="right">
+              <p>0x8000</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="32">
+          <td id="bQX">
+            <content fontSize="14" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" textAlign="left">
+              <p>stock_companion_175c.bin</p>
+            </content>
+          </td>
+          <td id="bQw">
+            <content fontSize="14" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" textAlign="right">
+              <p>0x10000</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="32">
+          <td id="bQc">
+            <content fontSize="14" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" textAlign="left">
+              <p>srmodels.bin</p>
+            </content>
+          </td>
+          <td id="bQz">
+            <content fontSize="14" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" textAlign="right">
+              <p>0x810000</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="34">
+          <td id="bQH">
+            <content fontSize="14" fontFamily="思源黑体" color="rgba(26, 24, 21, 1)" textAlign="left">
+              <p>ota_data_initial.bin</p>
+            </content>
+          </td>
+          <td id="bQt">
+            <content fontSize="14" fontFamily="思源黑体" color="rgba(196, 72, 42, 1)" textAlign="right">
+              <p>0xb10000</p>
+            </content>
+          </td>
+        </tr>
+      </table>
+      <shape width="340" height="44" topLeftX="560" topLeftY="386" type="text" id="bQI">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(142, 134, 123, 1)" textAlign="left">
+          <p>另有合并镜像：从 0x0 起一整片写入，适合量产复制。</p>
+        </content>
+      </shape>
+    </data>
+    <note id="bVp">
+      <content>
+        <p>左边三步：装环境、编译、烧录，脚本都在仓库里。</p>
+        <p>右边是五个镜像各自的烧录地址，从 bootloader 到 OTA 初始数据。</p>
+        <p>如果不想逐段烧，还有一个从 0 地址开始的合并镜像，整片写进去就行。</p>
+      </content>
+    </note>
+  </slide>
+</presentation>
