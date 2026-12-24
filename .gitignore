@@ -7,3 +7,10 @@
 *.pem
 __pycache__/
 /dist/
+
+# 宣传素材中间产物
+/promo/cutout/
+/promo/cutout_trim/
+/promo/slides/.lark-slides/
+/promo/slides/shots/
+/promo/slides/shots2/
