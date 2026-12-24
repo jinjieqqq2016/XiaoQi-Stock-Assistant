@@ -92,10 +92,10 @@ def hero_card():
     d = ImageDraw.Draw(img)
 
     draw_tracked(d, 84, "OPEN SOURCE FIRMWARE  ·  ESP32-S3", font(22, W3), (104, 114, 124), tracking=3.6)
-    d.text(((W - d.textlength("小七股票助手", font=font(94))) / 2, 140), "小七股票助手", font=font(94), fill=INK)
-    draw_tracked(d, 272, "XIAOQI STOCK ASSISTANT", font(22, W3), TEAL, tracking=6.4)
+    draw_tracked(d, 138, "圆盯", font(104), INK, tracking=14)
+    draw_tracked(d, 286, "DOTWATCH", font(22, W3), TEAL, tracking=9)
     sub = "把一块 1.75 英寸圆屏，放上桌当看盘窗口"
-    d.text(((W - d.textlength(sub, font=font(32, W3))) / 2, 320), sub, font=font(32, W3), fill=(190, 197, 206))
+    d.text(((W - d.textlength(sub, font=font(32, W3))) / 2, 338), sub, font=font(32, W3), fill=(190, 197, 206))
 
     paste_scaled(img, FULL / "01-自选行情-实机.png", W / 2, 430, 686)
 
@@ -123,7 +123,7 @@ def feature_square():
     img = add_glow(img, (W // 2, 400), 420, (16, 62, 58), 96).convert("RGBA")
     d = ImageDraw.Draw(img)
 
-    draw_tracked(d, 110, "REAL DEVICE  ·  466×466 ROUND AMOLED", font(20, W3), TEAL, tracking=4.0)
+    draw_tracked(d, 110, "DOTWATCH  ·  REAL DEVICE  ·  466×466 AMOLED", font(20, W3), TEAL, tracking=4.0)
     d.text(((W - d.textlength("一块圆屏，三种看盘姿势", font=font(60))) / 2, 152), "一块圆屏，三种看盘姿势",
            font=font(60), fill=INK)
 

@@ -73,14 +73,15 @@ pages = []
 # 01 封面
 pages.append(slide([
     eyebrow("OPEN SOURCE FIRMWARE  ·  ESP32-S3", 92),
-    txt(60, 126, 470, 90, ["小七股票助手"], 54, INK, bold=True, spacing="multiple:1.1"),
+    txt(60, 126, 150, 90, ["圆盯"], 54, INK, bold=True, spacing="multiple:1.1", ls=6),
+    txt(184, 154, 260, 30, ["DotWatch"], 22, TEAL, spacing="multiple:1.0", ls=1),
     txt(60, 214, 470, 34, ["把一块 1.75 英寸圆屏", "放上桌当看盘窗口"], 21, "rgb(198,204,212)", spacing="multiple:1.5"),
     hline(60, 500, 314),
     txt(60, 334, 470, 90, ["A 股 / 美股自选、分钟走势、个股新闻，", "外加本地增强的涨跌提醒。"], 16, SUB, spacing="multiple:1.8"),
     txt(60, 452, 470, 22, ["github.com/rhino918/XiaoQi-Stock-Assistant"], 14, TEAL, spacing="multiple:1.0"),
     img(IMG["hero"], 556, 96, 344, 320),
 ], note=[
-    "小七股票助手，是把微雪 1.75 英寸圆屏开发板做成的一台桌面看盘设备。",
+    "圆盯 DotWatch，是把微雪 1.75 英寸圆屏开发板做成的一台桌面看盘设备。",
     "它不依赖手机：连上 Wi-Fi 之后，自选、走势、新闻都在屏上完成。",
     "固件是开源的，仓库里有完整代码、构建脚本和烧录说明。",
 ]))
