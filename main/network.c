@@ -573,7 +573,7 @@ void network_start(void)
 
     uint8_t mac[6];
     ESP_ERROR_CHECK(esp_read_mac(mac, ESP_MAC_WIFI_SOFTAP));
-    snprintf(app.ap_name, sizeof(app.ap_name), "Stock-175C-%02X%02X", mac[4], mac[5]);
+    snprintf(app.ap_name, sizeof(app.ap_name), "DotWatch-175C-%02X%02X", mac[4], mac[5]);
     snprintf(app.setup_key, sizeof(app.setup_key), "%08lu", (unsigned long)(esp_random() % 100000000));
     wifi_config_t ap = {.ap = {.channel = 1, .max_connection = 2, .authmode = WIFI_AUTH_WPA2_PSK}};
     strcpy((char *)ap.ap.ssid, app.ap_name);

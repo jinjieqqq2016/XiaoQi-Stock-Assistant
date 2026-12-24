@@ -3,7 +3,7 @@
 > 目标板：**微雪 ESP32-S3-Touch-AMOLED-1.75C**（ESP32-S3 / 32 MB Flash / 466×466 圆屏 / CO5300 + CST9217 触摸）
 > 项目位置：`~/Projects/XiaoQi-Stock-Assistant`
 > 源码来源：<https://github.com/rhino918/XiaoQi-Stock-Assistant>（上游，Apache-2.0）
-> 发布仓库：<https://github.com/jinjieqqq2016/XiaoQi-Stock-Assistant>（fork，固件版本 v1.1.0）
+> 发布仓库：<https://github.com/jinjieqqq2016/XiaoQi-Stock-Assistant>（fork，固件版本 v1.1.1）
 > 本机已完成：工具链安装 → 生成签名密钥 → `idf.py build` 全量编译通过 → 产物打包
 
 ---
@@ -37,10 +37,10 @@
 | `scripts/build.sh` | 增量编译 |
 | `scripts/ports.sh` | 列出 `/dev/cu.*`，插板前后各跑一次，多出来的就是开发板 |
 | `scripts/flash.sh [串口]` | 烧录 5 个分区镜像；加 `-m` 烧完直接进串口日志（Ctrl+] 退出） |
-| `scripts/flash-merged.sh [串口]` | 用单文件合并镜像 `build/XiaoQi-175C-full-merged.bin` 一次写完（恢复用） |
+| `scripts/flash-merged.sh [串口]` | 用单文件合并镜像 `build/DotWatch-175C-full-merged.bin` 一次写完（恢复用） |
 | `scripts/erase.sh [串口]` | 整片擦除（清 Wi-Fi、自选股、OTA 回滚信息） |
 | `scripts/make-merged.sh` | 重新生成 11 MB 合并镜像 |
-| `scripts/package.sh` | 打包 `dist/XiaoQi-175C-1.0.0/`（5 个镜像 + SHA256SUMS + manifest.json + FLASH.txt） |
+| `scripts/package.sh` | 打包 `dist/DotWatch-175C-<ver>/`（5 个镜像 + SHA256SUMS + manifest.json + FLASH.txt） |
 
 手动操作等价命令：
 
@@ -82,7 +82,7 @@ idf.py -p /dev/cu.usbmodemXXXX flash monitor
 - **OTA 签名密钥**：构建前已生成 `.ota-signing.pem`（RSA-3072，`sdkconfig.defaults` 里 `CONFIG_SECURE_BOOT_SIGNING_KEY` 指向它）。该文件已被 `.gitignore` 忽略。
   - **务必备份**：以后所有 OTA 升级包必须用同一把密钥签名，否则设备拒绝升级。
   - 换机器/删掉后重新生成 = 只能靠 USB 重新烧录。
-- **远程语音默认关闭**：`idf.py menuconfig` → `XiaoQi Stock Assistant` → `Enable a compatible remote voice recognition service`，填入自建 HTTPS 识别地址后才会上传录音。
+- **远程语音默认关闭**：`idf.py menuconfig` → `DotWatch Stock Assistant` → `Enable a compatible remote voice recognition service`，填入自建 HTTPS 识别地址后才会上传录音。
 - **OTA / 设备管理**需要自建兼容服务，仓库不含生产地址和私钥。
 - **行情数据源**（代码硬编码，第三方公开接口，可能延迟或失效）：
   - A 股/美股实时报价：`qt.gtimg.cn`（腾讯）
@@ -99,7 +99,7 @@ idf.py -p /dev/cu.usbmodemXXXX flash monitor
 | `build/bootloader/bootloader.bin` | 21 KB |
 | `build/partition_table/partition-table.bin` | 3.0 KB |
 | `build/ota_data_initial.bin` | 8.0 KB |
-| `build/XiaoQi-175C-full-merged.bin` | 11 MB（0x0 起单文件烧录） |
+| `build/DotWatch-175C-full-merged.bin` | 11 MB（0x0 起单文件烧录） |
 
 ### 关于官方网页安装器
 <https://rhino918.github.io/XiaoQi-Stock-Assistant/> 装的是**官方密钥签名**的 v1.0.0 固件；本机自编译固件用的是我们自己的 `.ota-signing.pem`，两者不能混用 OTA，也别用官方页面覆盖自编译版本，统一走上面的 esptool 脚本。
@@ -125,7 +125,7 @@ idf.py -p /dev/cu.usbmodemXXXX flash monitor
 
 ## 6. Git 说明
 
-- `origin` 指向上游 GitHub（rhino918，只读）；`fork` 指向 <git@github.com:jinjieqqq2016/XiaoQi-Stock-Assistant.git>（可写）。本地开发在 `local-dev` 分支提交，发布时推到 `fork` 的 `main` 并打 tag（当前 `v1.1.0`）。
+- `origin` 指向上游 GitHub（rhino918，只读）；`fork` 指向 <git@github.com:jinjieqqq2016/XiaoQi-Stock-Assistant.git>（可写）。本地开发在 `local-dev` 分支提交，发布时推到 `fork` 的 `main` 并打 tag（当前 `v1.1.1`）。
 - 当前账号 jinjieqqq2016 对上游没有写权限，所以发布走 fork；要回馈上游可用 PR。
 - 已被忽略、不会提交：`build/`、`managed_components/`、`sdkconfig`、`sdkconfig.old`、`*.pem`、`__pycache__/`。
 - 新增的 `scripts/`、`dist/` 中，`dist/` 为本次烧录产物（体积较大，按需决定是否入库）。

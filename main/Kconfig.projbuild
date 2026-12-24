@@ -1,4 +1,4 @@
-menu "XiaoQi Stock Assistant"
+menu "DotWatch Stock Assistant"
 
 config STOCK_ASSISTANT_REMOTE_VOICE
     bool "Enable a compatible remote voice recognition service"

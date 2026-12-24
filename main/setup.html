@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>股票陪伴助手 · 手机管理</title>
+  <title>圆盯 DotWatch · 手机管理</title>
   <style>
     :root { color-scheme: dark; font-family: Inter, system-ui, "Microsoft YaHei", sans-serif;
       background: #050a0e; color: #f1f7f7; font-size: 16px; }
@@ -37,7 +37,7 @@
 </head>
 <body>
   <main>
-    <h1>股票陪伴助手</h1>
+    <h1>圆盯 DotWatch</h1>
     <form id="unlock">
       <label for="key">屏幕上的 8 位管理码</label>
       <input id="key" type="password" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required>
@@ -66,7 +66,7 @@
       <select id="start_page"><option value="0">自选行情</option><option value="1">三股 K 线</option><option value="2">第一只自选股</option></select>
       <label for="rotate_seconds">自选列表自动翻页</label>
       <select id="rotate_seconds"><option value="0">关闭</option><option value="10">10 秒</option><option value="20">20 秒</option><option value="30">30 秒</option><option value="60">60 秒</option></select>
-      <label for="voice_mode">小七语音</label>
+      <label for="voice_mode">圆盯语音</label>
       <select id="voice_mode"><option value="1">仅按键</option><option value="2">关闭</option></select>
       </details>
       <p class="note">美股使用腾讯行情，时间为美东时间，数据可能延迟。分时图显示每分钟价格。</p>
@@ -82,7 +82,7 @@
       <button type="button" id="erase-stats">关闭并清除使用统计</button>
     </form>
     <form id="voice-pair" hidden>
-      <h2>小七语音查股</h2>
+      <h2>圆盯语音查股</h2>
       <label for="voice-code">股票屏配对码</label>
       <input id="voice-code" type="password" maxlength="64" autocomplete="off" spellcheck="false">
       <p id="voice-state" class="note"></p>
@@ -146,7 +146,7 @@
       $('open-wifi').dispatchEvent(new Event('change'));
     };
     $('reset').onclick = async () => {
-      if (!confirm('清除 Wi-Fi、自选股、设备设置和小七配对，并重启设备？')) return;
+      if (!confirm('清除 Wi-Fi、自选股、设备设置和圆盯配对，并重启设备？')) return;
       try {
         await request({path: '/reset', method: 'POST', body: 'RESET'});
         location.reload();
@@ -288,7 +288,7 @@
         await request({ path: '/voice-pair', method: 'POST', body: code });
         $('voice-code').value = '';
         showVoiceState(Boolean(code));
-        message(code ? '已保存小七配对。' : '已解除小七配对。');
+        message(code ? '已保存圆盯配对。' : '已解除圆盯配对。');
       } catch (error) {
         message(error.message, true);
       } finally {

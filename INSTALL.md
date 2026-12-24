@@ -1,6 +1,8 @@
-# 小七股票助手 · 安装与使用 / Installation
+# 圆盯 DotWatch · 安装与使用 / Installation
 
-[网页安装 / Web installer](https://rhino918.github.io/XiaoQi-Stock-Assistant/) · [固件下载 / Firmware](https://github.com/rhino918/XiaoQi-Stock-Assistant/releases/tag/v1.0.0)
+[开发与烧录 / Build & flash](DEV-SETUP.md) · [源码梳理 / Source tour](CODE-WALKTHROUGH.md) · [上游官方网页安装器 / Upstream web installer](https://rhino918.github.io/XiaoQi-Stock-Assistant/)
+
+> 本仓库（圆盯 DotWatch v1.1.1）的固件请按 [DEV-SETUP.md](DEV-SETUP.md) 用 `scripts/flash.sh` 烧录；下方「网页安装」一节针对上游官方安装器，刷入的是官方签名 v1.0.0，与本仓库自编译固件的 OTA 签名不通用。
 
 ## 选购和装机
 
@@ -11,7 +13,7 @@
 ## 网页安装
 
 1. 在电脑 Chrome 或 Edge 打开网页安装链接，点击「连接设备」，选择插入后新增的串口，再点「连接」。
-2. 选择 **Install XiaoQi 1.75C** 并确认。**Erase device** 会清除 Wi-Fi、自选股和配对信息，仅在确认需要清空时勾选。等待写入结束再拔线。若未自动启动，重新连接 USB。
+2. 选择 **Install XiaoQi 1.75C**（上游安装器按钮名）并确认。**Erase device** 会清除 Wi-Fi、自选股和配对信息，仅在确认需要清空时勾选。等待写入结束再拔线。若未自动启动，重新连接 USB。
 3. 串口列表为空时，换支持数据传输的线，直接连接电脑 USB 口。仍无法连接时按住 BOOT 键接入 USB，松开后重新选端口。浏览器无法加载组件时可使用下方离线包。
 
 ## 第一次看盘
@@ -30,7 +32,7 @@
 
 ## 本地烧录 / Local flashing
 
-解压 `XiaoQi-175C-v1.0.0.zip`，核对 `SHA256SUMS.txt`。安装 esptool 5 后在解压目录执行，替换串口名。五个文件必须使用对应地址。
+解压上游固件包 `XiaoQi-175C-v1.0.0.zip`（或本仓库 `dist/DotWatch-175C-1.1.1/`），核对 `SHA256SUMS.txt`。安装 esptool 5 后在解压目录执行，替换串口名。五个文件必须使用对应地址。
 
 Extract the firmware ZIP, check SHA-256 hashes and run this from the extracted folder with esptool 5. Replace COMx with your serial port.
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# 激活小七股票助手固件的构建环境（ESP-IDF v6.0.2 + Python 3.13 + cmake/ninja）
+# 激活圆盯 DotWatch 固件的构建环境（ESP-IDF v6.0.2 + Python 3.13 + cmake/ninja）
 # 用法：  . scripts/env.sh      （必须用 source/. 执行，不要直接运行）
 
 export IDF_PATH="$HOME/esp/esp-idf-v6.0.2"

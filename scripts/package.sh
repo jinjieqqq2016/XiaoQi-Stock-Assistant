@@ -1,12 +1,12 @@
 #!/bin/sh
-# 把构建产物打包成可直接烧录/分发的目录：dist/XiaoQi-175C-<version>/
+# 把构建产物打包成可直接烧录/分发的目录：dist/DotWatch-175C-<version>/
 # 含 5 个分区镜像、SHA256SUMS.txt、manifest.json（esp-web-tools 格式）与烧录命令说明
 set -e
 cd "$(dirname "$0")/.."
 . scripts/env.sh
 
 VER=$(sed -n 's/^set(PROJECT_VER "\(.*\)")/\1/p' CMakeLists.txt)
-OUT="dist/XiaoQi-175C-$VER"
+OUT="dist/DotWatch-175C-$VER"
 mkdir -p "$OUT"
 
 cp build/bootloader/bootloader.bin          "$OUT/"
@@ -14,13 +14,13 @@ cp build/partition_table/partition-table.bin "$OUT/"
 cp build/stock_companion_175c.bin            "$OUT/"
 cp build/srmodels/srmodels.bin               "$OUT/"
 cp build/ota_data_initial.bin                "$OUT/"
-[ -f build/XiaoQi-175C-full-merged.bin ] && cp build/XiaoQi-175C-full-merged.bin "$OUT/"
+[ -f build/DotWatch-175C-full-merged.bin ] && cp build/DotWatch-175C-full-merged.bin "$OUT/"
 
 (cd "$OUT" && shasum -a 256 bootloader.bin partition-table.bin stock_companion_175c.bin srmodels.bin ota_data_initial.bin > SHA256SUMS.txt)
 
 cat > "$OUT/manifest.json" <<JSON
 {
-  "name": "XiaoQi 1.75C (local build)",
+  "name": "DotWatch 1.75C (local build)",
   "version": "$VER",
   "new_install_prompt_erase": true,
   "builds": [
@@ -51,7 +51,7 @@ python -m esptool --chip esp32s3 -p /dev/cu.usbmodemXXXX -b 460800 \\
 # 单文件烧录
 python -m esptool --chip esp32s3 -p /dev/cu.usbmodemXXXX -b 921600 \\
   write-flash --flash-mode dio --flash-freq 80m --flash-size keep \\
-  0x0 XiaoQi-175C-full-merged.bin
+  0x0 DotWatch-175C-full-merged.bin
 TXT
 
 echo "已生成目录 $OUT"

@@ -1,8 +1,8 @@
-# 小七股票助手 · XiaoQi Stock Assistant
+# 圆盯 DotWatch · 圆屏看盘固件
 
-> **圆盯 DotWatch 本地增强版 v1.1.0**：在上游 v1.0.0 基础上增加开机自检日志、美股分钟 K 分时兜底、涨跌提醒，并补充本地构建/烧录脚本与宣传物料。源码梳理见 [CODE-WALKTHROUGH.md](CODE-WALKTHROUGH.md)，开发与烧录见 [DEV-SETUP.md](DEV-SETUP.md)，宣传册见 [promo/宣传册.md](promo/宣传册.md)。
+> **圆盯 DotWatch v1.1.1**：基于上游 [rhino918/XiaoQi-Stock-Assistant](https://github.com/rhino918/XiaoQi-Stock-Assistant) v1.0.0 的本地增强版，增加开机自检日志、美股分钟 K 分时兜底、涨跌提醒，并补充本地构建/烧录脚本、宣传物料与文档（[源码梳理](CODE-WALKTHROUGH.md) · [开发与烧录](DEV-SETUP.md) · [宣传册](promo/宣传册.md)）。
 
-[网页安装](https://rhino918.github.io/XiaoQi-Stock-Assistant/) · [下载 v1.0.0 预览版](https://github.com/rhino918/XiaoQi-Stock-Assistant/releases/tag/v1.0.0) · [选购、组装与使用](INSTALL.md) · [English](README.en.md)
+[选购、组装与使用](INSTALL.md) · [开发与烧录](DEV-SETUP.md) · [源码梳理](CODE-WALKTHROUGH.md) · [宣传册](promo/宣传册.md) · [English](README.en.md)
 
 把微雪 **ESP32-S3-Touch-AMOLED-1.75C** 变成一台桌面看盘小圆屏。左右滑动浏览自选股，点开一只看分钟走势，也可以把三只股票放在同一屏。短按电源键，切换成时钟。
 
@@ -18,11 +18,13 @@
 
 ## 快速开始
 
-1. 准备上述型号的 32 MB Flash 开发板和 USB-C 数据线。用电脑 Chrome 或 Edge 打开[安装页](https://rhino918.github.io/XiaoQi-Stock-Assistant/)。
-2. 点「连接设备」，选择新出现的串口并确认安装。写入会覆盖原固件，擦除会清空原有设置。预览版已完成编译，待独立真机测试。
+1. 准备上述型号的 32 MB Flash 开发板和 USB-C 数据线，选购与组装见 [INSTALL.md](INSTALL.md)。
+2. 安装 ESP-IDF 6.0.2 后按 [DEV-SETUP.md](DEV-SETUP.md) 执行 `./scripts/build.sh` 与 `./scripts/flash.sh`；也可以直接烧录 `dist/DotWatch-175C-1.1.1/` 里的 5 段镜像，或用 0x0 起的单文件合并镜像一次写完。
 3. 圆屏顶部下滑，点「Wi-Fi 设置」连接 2.4 GHz 网络，进入「自选管理」添加股票。
 
-开源版提供 ESP32 固件与网页安装工具。远程语音默认关闭，设备管理和 OTA 需要自行配置兼容服务。实机照片用于界面展示。
+> 上游官方网页安装器（`rhino918.github.io`）刷的是官方密钥签名的 v1.0.0；本仓库自编译固件使用自己的 OTA 签名，两者不通用，不要混用。
+
+固件与网页管理工具均为开源提供。远程语音默认关闭，设备管理和 OTA 需要自行配置兼容服务。实机照片用于界面展示。
 
 ## 已包含的功能
 
@@ -32,6 +34,8 @@
 - 屏幕亮度、音量、电池状态、待机时钟和开盘提示音
 - 按实体按键录音。远程识别默认关闭
 - OTA 客户端和升级回滚。需要用户自行提供兼容的服务器与签名密钥
+- 到价提醒（本地增强）：在个股页设涨破 / 跌破价，命中响两声提示音并在屏幕顶部提示，只提醒一次
+- 串口开机自检日志：打印固件版本、heap / PSRAM、自选清单与三股同屏选择
 
 ## 行情数据
 
@@ -41,7 +45,7 @@
 
 ## 远程功能和隐私
 
-固件不会默认向小七生产服务器发送语音、设备状态或股票查看记录。
+固件不会默认向任何远程服务器发送语音、设备状态或股票查看记录。
 
 自行编译启用远程语音并完成配对后，设备会在用户按下语音键时，把录音发送到 `menuconfig` 中配置的 HTTPS 地址。语音识别默认关闭。
 

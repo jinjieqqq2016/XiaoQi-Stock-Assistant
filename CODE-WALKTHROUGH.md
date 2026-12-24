@@ -147,7 +147,7 @@ main/
 ./scripts/build.sh       # idf.py build，并打印产物大小与分区余量
 ./scripts/flash.sh       # 按分区地址 5 段烧录（默认 460800）
 ./scripts/flash-merged.sh  # 0x0 起整片烧合并镜像
-./scripts/package.sh     # 生成 dist/XiaoQi-175C-<ver>/ 发行目录
+./scripts/package.sh     # 生成 dist/DotWatch-175C-<ver>/ 发行目录
 ```
 
-当前固件版本 `1.1.0`（`CMakeLists.txt` 的 `PROJECT_VER`）：上游 v1.0.0 + 本地增强（开机自检、美股兜底、涨跌提醒）。烧录地址表、OTA 密钥说明、实机验证记录见 [DEV-SETUP.md](DEV-SETUP.md)。
+当前固件版本 `1.1.1`（`CMakeLists.txt` 的 `PROJECT_VER`）：上游 v1.0.0 + 本地增强（开机自检、美股兜底、涨跌提醒）+ 品牌更名为圆盯 DotWatch（关于页、手机网页标题、SoftAP 前缀 `DotWatch-175C-`、Kconfig 菜单名）。烧录地址表、OTA 密钥说明、实机验证记录见 [DEV-SETUP.md](DEV-SETUP.md)。

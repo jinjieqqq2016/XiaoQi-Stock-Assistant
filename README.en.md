@@ -1,6 +1,8 @@
-# XiaoQi Stock Assistant
+# DotWatch — Round-Screen Stock Ticker
 
-[中文](README.md) · [Install via USB](https://rhino918.github.io/XiaoQi-Stock-Assistant/) · [Download v1.0.0 preview](https://github.com/rhino918/XiaoQi-Stock-Assistant/releases/tag/v1.0.0) · [Hardware and setup](INSTALL.md)
+> **DotWatch v1.1.1** is a local fork of [rhino918/XiaoQi-Stock-Assistant](https://github.com/rhino918/XiaoQi-Stock-Assistant) v1.0.0, adding a boot self-check log, an intraday fallback for US minute charts, price alerts, local build/flash scripts and promo material. See [CODE-WALKTHROUGH.md](CODE-WALKTHROUGH.md) (source tour), [DEV-SETUP.md](DEV-SETUP.md) (build & flash) and [promo/](promo/) (brochure, in Chinese).
+
+[中文](README.md) · [Hardware and setup](INSTALL.md) · [Build & flash](DEV-SETUP.md)
 
 A desk display for the **Waveshare ESP32-S3-Touch-AMOLED-1.75C** with a 466 × 466 round touchscreen and 32 MB flash. The firmware UI is in Chinese. The installer and guide are bilingual.
 
@@ -14,7 +16,7 @@ Track up to 20 mainland Chinese and US stocks. Swipe between pages, tap a symbol
 
 ## Install
 
-Use a USB data cable and open the installer in desktop Chrome or Edge. Click **English**, then **Connect device**. Select the new port and confirm installation. Flashing replaces the installed firmware. Erasing clears settings and pairing. The preview build awaits independent hardware testing. See the [guide](INSTALL.md) for Wi-Fi, gestures and offline installation.
+Build with ESP-IDF 6.0.2 and flash with `./scripts/build.sh` and `./scripts/flash.sh` (see [DEV-SETUP.md](DEV-SETUP.md)), or write the five images in `dist/DotWatch-175C-1.1.1/` to the addresses given in `FLASH.txt`. The upstream web installer flashes the official v1.0.0 build signed with the upstream key, which is not interchangeable with this fork's OTA signature. See the [guide](INSTALL.md) for hardware, Wi-Fi and gestures.
 
 ## Data and services
 

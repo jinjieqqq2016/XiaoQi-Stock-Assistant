@@ -372,7 +372,7 @@ static void update_voice_notice(uint32_t revision, VoiceState state, bool connec
     switch (state) {
         case VOICE_IDLE: show_notice(NULL, 0); break;
         case VOICE_LISTENING: show_notice("请说股票代码", 0); break;
-        case VOICE_RECOGNIZING: show_notice("小七正在识别", 0); break;
+        case VOICE_RECOGNIZING: show_notice("圆盯正在识别", 0); break;
         case VOICE_UNCLEAR: show_notice("没听清，请再说一次", 3000); break;
         case VOICE_ERROR: show_notice("语音暂不可用", 3000); break;
         case VOICE_UNPAIRED: show_notice(connected ? "请完成配对并对时" : "请先连接 Wi-Fi", 3000); break;
@@ -1159,7 +1159,7 @@ static void build_about(void)
                  mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
     }
     centered_label(root, 39, 224, &stock_font, TEXT, "关于设备");
-    centered_label(root, 87, 312, &stock_font, MINT, "小七股票陪伴助手");
+    centered_label(root, 87, 312, &stock_font, MINT, "圆盯 DotWatch");
     label(root, 79, 137, 110, &stock_font, MUTED, "设备编号");
     label(root, 202, 139, 204, &lv_font_montserrat_20, TEXT, serial);
     label(root, 79, 181, 110, &stock_font, MUTED, "固件版本");
