@@ -1,8 +1,9 @@
-# 小七股票助手 · 本地开发环境与烧录手册
+# 圆盯 DotWatch · 本地开发环境与烧录手册
 
 > 目标板：**微雪 ESP32-S3-Touch-AMOLED-1.75C**（ESP32-S3 / 32 MB Flash / 466×466 圆屏 / CO5300 + CST9217 触摸）
 > 项目位置：`~/Projects/XiaoQi-Stock-Assistant`
-> 源码来源：<https://github.com/rhino918/XiaoQi-Stock-Assistant>（Apache-2.0）
+> 源码来源：<https://github.com/rhino918/XiaoQi-Stock-Assistant>（上游，Apache-2.0）
+> 发布仓库：<https://github.com/jinjieqqq2016/XiaoQi-Stock-Assistant>（fork，固件版本 v1.1.0）
 > 本机已完成：工具链安装 → 生成签名密钥 → `idf.py build` 全量编译通过 → 产物打包
 
 ---
@@ -124,7 +125,8 @@ idf.py -p /dev/cu.usbmodemXXXX flash monitor
 
 ## 6. Git 说明
 
-- 仓库保持 `origin` 指向上游 GitHub；本地开发在 `local-dev` 分支上提交，方便以后 `git pull` 跟上游、又不污染上游历史。
+- `origin` 指向上游 GitHub（rhino918，只读）；`fork` 指向 <git@github.com:jinjieqqq2016/XiaoQi-Stock-Assistant.git>（可写）。本地开发在 `local-dev` 分支提交，发布时推到 `fork` 的 `main` 并打 tag（当前 `v1.1.0`）。
+- 当前账号 jinjieqqq2016 对上游没有写权限，所以发布走 fork；要回馈上游可用 PR。
 - 已被忽略、不会提交：`build/`、`managed_components/`、`sdkconfig`、`sdkconfig.old`、`*.pem`、`__pycache__/`。
 - 新增的 `scripts/`、`dist/` 中，`dist/` 为本次烧录产物（体积较大，按需决定是否入库）。
 

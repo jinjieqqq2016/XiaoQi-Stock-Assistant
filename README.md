@@ -1,5 +1,7 @@
 # 小七股票助手 · XiaoQi Stock Assistant
 
+> **圆盯 DotWatch 本地增强版 v1.1.0**：在上游 v1.0.0 基础上增加开机自检日志、美股分钟 K 分时兜底、涨跌提醒，并补充本地构建/烧录脚本与宣传物料。源码梳理见 [CODE-WALKTHROUGH.md](CODE-WALKTHROUGH.md)，开发与烧录见 [DEV-SETUP.md](DEV-SETUP.md)，宣传册见 [promo/宣传册.md](promo/宣传册.md)。
+
 [网页安装](https://rhino918.github.io/XiaoQi-Stock-Assistant/) · [下载 v1.0.0 预览版](https://github.com/rhino918/XiaoQi-Stock-Assistant/releases/tag/v1.0.0) · [选购、组装与使用](INSTALL.md) · [English](README.en.md)
 
 把微雪 **ESP32-S3-Touch-AMOLED-1.75C** 变成一台桌面看盘小圆屏。左右滑动浏览自选股，点开一只看分钟走势，也可以把三只股票放在同一屏。短按电源键，切换成时钟。

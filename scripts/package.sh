@@ -18,10 +18,10 @@ cp build/ota_data_initial.bin                "$OUT/"
 
 (cd "$OUT" && shasum -a 256 bootloader.bin partition-table.bin stock_companion_175c.bin srmodels.bin ota_data_initial.bin > SHA256SUMS.txt)
 
-cat > "$OUT/manifest.json" <<'JSON'
+cat > "$OUT/manifest.json" <<JSON
 {
   "name": "XiaoQi 1.75C (local build)",
-  "version": "1.0.0",
+  "version": "$VER",
   "new_install_prompt_erase": true,
   "builds": [
     {

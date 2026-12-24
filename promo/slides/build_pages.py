@@ -83,7 +83,7 @@ pages.append(slide([
     txt(60, 322, 450, 60, ["A 股 / 美股自选、分钟走势、个股新闻，", "外加本地增强的到价提醒。"], 16, SUB, spacing="multiple:1.7"),
     hline(60, 500, 404),
     txt(60, 420, 470, 22, ["466×466 AMOLED   ·   4 秒刷新   ·   20 只自选"], 14, SUB, spacing="multiple:1.0"),
-    txt(60, 456, 470, 22, ["github.com/rhino918/XiaoQi-Stock-Assistant"], 14, ACCENT, spacing="multiple:1.0"),
+    txt(60, 456, 470, 22, ["github.com/jinjieqqq2016/XiaoQi-Stock-Assistant"], 14, ACCENT, spacing="multiple:1.0"),
     img(IMG["hero"], 540, 78, 400, 372),
 ], note=[
     "圆盯 DotWatch，是把微雪 1.75 英寸圆屏开发板做成的一台桌面看盘设备。",
@@ -277,7 +277,7 @@ pages.append(slide([
     txt(60, 232, 540, 80, ["仓库里有完整固件、构建脚本和烧录手册；", "换一块同型号的板子，照着手册就能复现。"], 16, SUB, spacing="multiple:1.7"),
     hline(60, 500, 320),
     txt(60, 340, 500, 24, ["代码仓库"], 14, ACCENT, ls=1, spacing="multiple:1.0"),
-    txt(60, 368, 520, 26, ["github.com/rhino918/XiaoQi-Stock-Assistant"], 16, INK, spacing="multiple:1.0"),
+    txt(60, 368, 520, 26, ["github.com/jinjieqqq2016/XiaoQi-Stock-Assistant"], 16, INK, spacing="multiple:1.0"),
     txt(60, 404, 500, 24, ["硬件型号"], 14, ACCENT, ls=1, spacing="multiple:1.0"),
     txt(60, 432, 520, 26, ["微雪 ESP32-S3-Touch-AMOLED-1.75C（32 MB Flash）"], 16, INK, spacing="multiple:1.0"),
     img(IMG["list"], 640, 150, 240, 240),

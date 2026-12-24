@@ -147,7 +147,7 @@ def feature_square():
     d.line([(150, 838), (W - 150, 838)], fill=(255, 255, 255, 24), width=1)
     tag = "开源固件 · 可自行编译烧录 · 配网和自选在手机网页上改"
     d.text(((W - d.textlength(tag, font=font(22, W3))) / 2, 866), tag, font=font(22, W3), fill=DIM)
-    repo = "github.com/rhino918/XiaoQi-Stock-Assistant"
+    repo = "github.com/jinjieqqq2016/XiaoQi-Stock-Assistant"
     d.text(((W - d.textlength(repo, font=font(23, W3))) / 2, 910), repo, font=font(23, W3), fill=TEAL)
 
     disclaimer = "行情数据来自第三方公开接口 · 仅供个人参考，不构成投资建议"
