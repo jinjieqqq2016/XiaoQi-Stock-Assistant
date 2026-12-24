@@ -1,5 +1,6 @@
 #include <string.h>
 #include <ctype.h>
+#include "esp_app_desc.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "nvs.h"
@@ -92,7 +93,7 @@ static void settings_load(void)
         }
     }
     app.settings.voice_mode = 1;
-    const char *defaults[] = {"sh600519", "sz300750", "sh601318"};
+    const char *defaults[] = {"sh600519", "sz300750", "sh601318", "AAPL"};
     app.settings.count = sizeof(defaults) / sizeof(defaults[0]);
     for (size_t i = 0; i < app.settings.count; ++i) {
         strcpy(app.settings.symbols[i], defaults[i]);
@@ -234,9 +235,25 @@ esp_err_t watchlist_edit(const char *symbol, WatchAction action)
     return result;
 }
 
-void app_main(void)
+// 开机自检日志：便于无屏幕时通过串口确认固件版本、自选股与内存状态
+static void boot_report(void)
 {
-    esp_err_t error = nvs_flash_init();
+    const esp_app_desc_t *desc = esp_app_get_description();
+    ESP_LOGI("stock-boot", "firmware %s built %s %s", desc->version, desc->date, desc->time);
+    ESP_LOGI("stock-boot", "heap %u KB, psram %u KB", (unsigned)(esp_get_free_heap_size() / 1024),
+             (unsigned)(heap_caps_get_free_size(MALLOC_CAP_SPIRAM) / 1024));
+    char list[WATCH_LIMIT * (SYMBOL_SIZE + 1) + 1] = {0};
+    for (size_t i = 0; i < app.settings.count; ++i) {
+        if (i) strcat(list, ",");
+        strcat(list, app.settings.symbols[i]);
+    }
+    ESP_LOGI("stock-boot", "watchlist %u: %s", (unsigned)app.settings.count, list);
+    ESP_LOGI("stock-boot", "overview: %s | %s | %s", app.overview_symbols[0],
+             app.overview_symbols[1], app.overview_symbols[2]);
+}
+
+void app_main(void)
+{    esp_err_t error = nvs_flash_init();
     if (error == ESP_ERR_NVS_NO_FREE_PAGES || error == ESP_ERR_NVS_NEW_VERSION_FOUND) {
         esp_ota_img_states_t state;
         if (esp_ota_get_state_partition(esp_ota_get_running_partition(), &state) == ESP_OK &&
@@ -258,6 +275,7 @@ void app_main(void)
     app.overview = app.chart + 1;
     settings_load();
     overview_load();
+    boot_report();
     market_start();
     network_start();
     board_start();

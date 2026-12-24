@@ -106,7 +106,6 @@ idf.py -p /dev/cu.usbmodemXXXX flash monitor
 ---
 
 ## 5. 代码结构（`main/`，共约 4.8k 行 C）
-
 | 文件 | 职责 |
 | --- | --- |
 | `app.c` / `app.h` | 全局 `App` 状态、互斥锁、设置读写、自选股增删排序 |
@@ -128,3 +127,34 @@ idf.py -p /dev/cu.usbmodemXXXX flash monitor
 - 仓库保持 `origin` 指向上游 GitHub；本地开发在 `local-dev` 分支上提交，方便以后 `git pull` 跟上游、又不污染上游历史。
 - 已被忽略、不会提交：`build/`、`managed_components/`、`sdkconfig`、`sdkconfig.old`、`*.pem`、`__pycache__/`。
 - 新增的 `scripts/`、`dist/` 中，`dist/` 为本次烧录产物（体积较大，按需决定是否入库）。
+
+---
+
+## 7. 实机验证记录（2026-12-24）
+
+板子实测：ESP32-S3 + 8 MB PSRAM + 32 MB Flash，MAC `cc:68:c7:91:29:e0`，USB-Serial/JTAG 免驱，串口 `usbmodem*`。
+
+### 硬件自检（来自串口日志）
+| 模块 | 结果 |
+| --- | --- |
+| 屏 CO5300 | `panel create success v2.2.0`，亮度 77% |
+| 触摸 CST9217 | `Checkcode 0x204ECACA`，466×466 |
+| 音频 ES8311 + ES7210 | 输出/麦克风就绪 |
+| Wi-Fi | 连上 2.4 GHz，`192.168.101.25`，网页服务返回 200、`/config` 无密钥返回 403 |
+| 运行 | 无 panic、无重启循环；heap 7.9 MB、PSRAM 7.7 MB 可用 |
+
+### 数据链路实测（与设备同出口）
+| 接口 | 用途 | 结果 |
+| --- | --- | --- |
+| `qt.gtimg.cn` | A 股/美股实时报价 | ✅ |
+| `ifzq.gtimg.cn` | 日 K | ✅ |
+| `quotes.sina.cn` | A 股分钟 K | ✅ |
+| `search-api-web.eastmoney.com` | 新闻 | ✅ |
+| `push2his.eastmoney.com` | 美股分钟 K | ❌ 服务端 TLS 后空回复（3/3 失败） |
+| `push2.eastmoney.com` | 分时兜底 | ✅ |
+
+### 本地改动
+1. `main/app.c`：新增 `boot_report()` 开机自检日志（版本、heap/PSRAM、自选清单、三股K线选择）。
+2. `main/app.c`：首次开机（NVS 为空）默认自选新增 `AAPL`，变成 4 只。
+3. `main/market.c`：新增 `fetch_us_trends()`，`push2his` 的 1 分钟 K 失败时改用东财分时接口兜底，逐分钟点退化为同价 K 柱（折线走势），不再直接报错。
+

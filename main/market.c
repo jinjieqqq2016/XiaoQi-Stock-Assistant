@@ -535,8 +535,42 @@ static int fetch_us_minutes(const char *symbol, const char *exchange, Response *
     return status;
 }
 
-static void refresh_us_chart(Chart *chart, const ChartRequest *request, Response *response, Chart *history)
+// push2his 的 1 分钟 K 线在部分网络会被直接断连，用 push2 的分时点兜底：
+// 每个分钟点退化为一根同价 K 柱，图形呈折线，但至少能看走势
+static int fetch_us_trends(const char *symbol, const char *exchange, Response *response, Chart *history)
 {
+    unsigned market = !strcmp(exchange, ".OQ") ? 105 : !strcmp(exchange, ".N") ? 106 : !strcmp(exchange, ".AM") ? 107 : 0;
+    if (!market) return 0;
+    char code[SYMBOL_SIZE], url[208];
+    strcpy(code, symbol);
+    char *dot = strchr(code, '.');
+    if (dot) *dot = '_';
+    snprintf(url, sizeof(url), "https://push2.eastmoney.com/api/qt/stock/trends2/get?secid=%u.%s"
+             "&fields1=f1,f2,f3&fields2=f51,f53&ndays=1&iscr=0", market, code);
+    int status = get_url(url, "https://quote.eastmoney.com/", response);
+    if (status != 200) return status;
+    cJSON *payload = cJSON_Parse(response->data);
+    const cJSON *data = cJSON_GetObjectItemCaseSensitive(payload, "data");
+    const cJSON *rows = cJSON_GetObjectItemCaseSensitive(data, "trends");
+    if (!strcmp(json_text(data, "code"), code) && cJSON_IsArray(rows)) {
+        const cJSON *row;
+        cJSON_ArrayForEach(row, rows) {
+            const char *text = cJSON_GetStringValue(row);
+            struct tm local = {0};
+            const char *cursor = text ? strptime(text, "%Y-%m-%d %H:%M", &local) : NULL;
+            if (!cursor || *cursor != ',') continue;
+            char *end;
+            double price = strtod(cursor + 1, &end);
+            if (!(price > 0 && price <= 1000000)) continue;
+            record_candle(history, (Candle){.minute = timegm(&local) / 60, .open = price,
+                                            .high = price, .low = price, .close = price}, RECENT_CANDLES);
+        }
+    }
+    cJSON_Delete(payload);
+    return status;
+}
+
+static void refresh_us_chart(Chart *chart, const ChartRequest *request, Response *response, Chart *history){
     int64_t started = esp_timer_get_time();
     char exchange[4] = {0};
     xSemaphoreTake(app_mutex, portMAX_DELAY);
@@ -555,6 +589,9 @@ static void refresh_us_chart(Chart *chart, const ChartRequest *request, Response
     }
     history->displayed_period = CHART_MINUTE;
     int status = fetch_us_minutes(request->symbol, exchange, response, history);
+    if (!history->count) {
+        status = fetch_us_trends(request->symbol, exchange, response, history);
+    }
     if (!history->count) {
         char code[SYMBOL_SIZE + 5];
         snprintf(code, sizeof(code), "us%s%s", request->symbol, exchange);
