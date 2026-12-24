@@ -18,7 +18,7 @@ enum { ACTION_Y = 377, ACTION_WIDTH = 112, ACTION_HEIGHT = 54, ACTION_GAP = 12,
        ACTION_RIGHT = ACTION_LEFT + ACTION_WIDTH + ACTION_GAP };
 enum { BG = 0x050a0e, CARD = 0x101b22, TEXT = 0xf1f7f7, MUTED = 0x9aacb6,
        MINT = 0x70e5cb, RISE = 0xff667b, FALL = 0x51daa2, WARN = 0xffcd72 };
-typedef enum { WATCHLIST, QUOTE, NEWS_PAGE, ARTICLE_PAGE, SETTINGS_PAGE, MANAGE_PAGE, EDIT_PAGE, REMOVE_PAGE, LOOKUP_PAGE, OVERVIEW, OVERVIEW_PICKER, UPDATE_PAGE, WIFI_LIST, WIFI_PASSWORD, WIFI_PROGRESS, JOIN_WIFI, JOIN_WEB, ABOUT_PAGE, ADMIN_PAGE, RESET_PAGE } Page;
+typedef enum { WATCHLIST, QUOTE, NEWS_PAGE, ARTICLE_PAGE, SETTINGS_PAGE, MANAGE_PAGE, EDIT_PAGE, REMOVE_PAGE, LOOKUP_PAGE, OVERVIEW, OVERVIEW_PICKER, UPDATE_PAGE, WIFI_LIST, WIFI_PASSWORD, WIFI_PROGRESS, JOIN_WIFI, JOIN_WEB, ABOUT_PAGE, ADMIN_PAGE, RESET_PAGE, ALERT_PAGE } Page;
 
 typedef struct {
     lv_obj_t *name;
@@ -95,6 +95,9 @@ static bool clock_ready;
 static uint32_t displayed_voice_revision;
 static uint32_t notice_started;
 static uint32_t notice_duration;
+static uint32_t alert_above, alert_below;
+static char alert_symbol[SYMBOL_SIZE];
+static lv_obj_t *alert_price_label, *alert_above_label, *alert_below_label;
 
 static lv_obj_t *label(lv_obj_t *parent, int x, int y, int width, const lv_font_t *font,
                        uint32_t color, const char *text)
@@ -208,15 +211,18 @@ static void pull_settings(lv_event_t *event)
 static void swipe_screen(lv_event_t *event)
 {
     if (page != WATCHLIST && page != OVERVIEW && page != OVERVIEW_PICKER && page != QUOTE &&
-        page != MANAGE_PAGE && page != EDIT_PAGE && page != REMOVE_PAGE && page != LOOKUP_PAGE) return;
+        page != MANAGE_PAGE && page != EDIT_PAGE && page != REMOVE_PAGE && page != LOOKUP_PAGE &&
+        page != ALERT_PAGE) return;
     lv_indev_t *input = lv_event_get_param(event);
     lv_dir_t direction = lv_indev_get_gesture_dir(input);
     if (direction != LV_DIR_LEFT && direction != LV_DIR_RIGHT) return;
     lv_indev_wait_release(input);
     last_turn = lv_tick_get();
-    if (page == QUOTE || page == MANAGE_PAGE || page == EDIT_PAGE || page == REMOVE_PAGE || page == LOOKUP_PAGE) {
+    if (page == QUOTE || page == MANAGE_PAGE || page == EDIT_PAGE || page == REMOVE_PAGE || page == LOOKUP_PAGE ||
+        page == ALERT_PAGE) {
         if (direction == LV_DIR_RIGHT) {
             if (page == QUOTE) render(quote_return);
+            else if (page == ALERT_PAGE) render(QUOTE);
             else if (page == LOOKUP_PAGE) render(lookup_return);
             else if (page == EDIT_PAGE) render(MANAGE_PAGE);
             else if (page == REMOVE_PAGE) render(EDIT_PAGE);
@@ -688,6 +694,116 @@ static void build_lookup(void)
                  "返回", TEXT, open_page, (void *)(intptr_t)lookup_return);
 }
 
+static void format_cents(uint32_t cents, char *output, size_t size)
+{
+    if (!cents) snprintf(output, size, "--");
+    else snprintf(output, size, "%u.%02u", (unsigned)(cents / 100), (unsigned)(cents % 100));
+}
+
+// 提醒价格按“分”存，步进取当前价的 1%，没有行情时退化为 1 分
+static uint32_t alert_price_cents(void)
+{
+    double price = 0;
+    xSemaphoreTake(app_mutex, portMAX_DELAY);
+    for (size_t i = 0; i < app.settings.count; ++i) {
+        if (!strcmp(app.settings.symbols[i], alert_symbol)) {
+            price = strtod(app.quotes[i].price, NULL);
+            break;
+        }
+    }
+    xSemaphoreGive(app_mutex);
+    return price > 0 ? (uint32_t)(price * 100.0 + 0.5) : 0;
+}
+
+static void alert_refresh(void)
+{
+    char text[48], value[24];
+    format_cents(alert_above, value, sizeof(value));
+    snprintf(text, sizeof(text), "涨破 %s", value);
+    set_text(alert_above_label, text);
+    set_color(alert_above_label, alert_above ? RISE : MUTED);
+    format_cents(alert_below, value, sizeof(value));
+    snprintf(text, sizeof(text), "跌破 %s", value);
+    set_text(alert_below_label, text);
+    set_color(alert_below_label, alert_below ? FALL : MUTED);
+    format_cents(alert_price_cents(), value, sizeof(value));
+    set_text(alert_price_label, value);
+}
+
+static void alert_commit(void)
+{
+    alert_save(alert_symbol, alert_above, alert_below);
+    alert_refresh();
+}
+
+static void alert_nudge(uint32_t *value, int direction)
+{
+    uint32_t step = alert_price_cents() / 100;
+    if (!step) step = 1;
+    if (!*value) {
+        // 第一次点按以当前价为基准起算，避免从 0 起出现离谱的低价
+        uint32_t base = alert_price_cents();
+        int64_t start = (int64_t)base + (int64_t)direction * (int64_t)step;
+        if (start < (int64_t)step) start = step;
+        *value = (uint32_t)start;
+        alert_commit();
+        return;
+    }
+    int64_t next = (int64_t)*value + (int64_t)direction * (int64_t)step;
+    if (next < (int64_t)step) next = step;
+    if (next > 99999999LL) next = 99999999LL;
+    *value = (uint32_t)next;
+    alert_commit();
+}
+
+static void alert_above_down(lv_event_t *event) { (void)event; alert_nudge(&alert_above, -1); }
+static void alert_above_up(lv_event_t *event) { (void)event; alert_nudge(&alert_above, 1); }
+static void alert_below_down(lv_event_t *event) { (void)event; alert_nudge(&alert_below, -1); }
+static void alert_below_up(lv_event_t *event) { (void)event; alert_nudge(&alert_below, 1); }
+
+static void alert_clear(lv_event_t *event)
+{
+    (void)event;
+    alert_above = alert_below = 0;
+    alert_commit();
+    show_notice("已清除提醒", 1500);
+}
+
+static void alert_back(lv_event_t *event)
+{
+    (void)event;
+    render(QUOTE);
+}
+
+static void build_alert(void)
+{
+    alert_values(selected, &alert_above, &alert_below);
+    strcpy(alert_symbol, selected);
+    centered_label(root, 26, 240, &stock_font, TEXT, "涨跌提醒");
+    centered_label(root, 68, 300, &stock_font, MUTED, selected);
+    alert_price_label = centered_label(root, 94, 300, &lv_font_montserrat_40, TEXT, "--");
+    alert_above_label = centered_label(root, 160, 250, &lv_font_montserrat_24, MUTED, "涨破 --");
+    alert_below_label = centered_label(root, 220, 250, &lv_font_montserrat_24, MUTED, "跌破 --");
+    sized_button(44, 154, 56, 46, "−", TEXT, alert_above_down, NULL);
+    sized_button(366, 154, 56, 46, "+", TEXT, alert_above_up, NULL);
+    sized_button(44, 214, 56, 46, "−", TEXT, alert_below_down, NULL);
+    sized_button(366, 214, 56, 46, "+", TEXT, alert_below_up, NULL);
+    centered_label(root, 274, 320, &stock_font, MUTED, "步进为当前价 1%，到价后响一声并弹提示");
+    button(110, 306, 76, "清除", MUTED, alert_clear, NULL);
+    button(280, 306, 76, "返回", MINT, alert_back, NULL);
+    alert_refresh();
+}
+
+void screen_alert(const char *symbol, bool up)
+{
+    alert_beep();
+    char message[64];
+    snprintf(message, sizeof(message), "%s %s提醒", symbol, up ? "涨破" : "跌破");
+    lvgl_port_lock(0);
+    show_notice(message, 5000);
+    lvgl_port_unlock();
+}
+
 static void build_quote(bool us)
 {
     title = centered_label(root, 33, 270, us ? &lv_font_montserrat_24 : &stock_font, TEXT, us ? selected : selected + 2);
@@ -701,13 +817,15 @@ static void build_quote(bool us)
     status = centered_label(root, 342, 320, &stock_font, MUTED, "");
     lv_obj_t *pin;
     if (us) {
-        button(115, 373, 112, "个股新闻", TEXT, open_page, (void *)(intptr_t)NEWS_PAGE);
-        pin = button(239, 373, 112, "置顶", MINT, pin_stock, NULL);
+        button(89, 373, 96, "个股新闻", TEXT, open_page, (void *)(intptr_t)NEWS_PAGE);
+        button(185, 373, 96, "提醒", MINT, open_page, (void *)(intptr_t)ALERT_PAGE);
+        pin = button(281, 373, 96, "置顶", MINT, pin_stock, NULL);
     } else {
-        lv_obj_t *period = button(110, 373, 76, "日线", MINT, toggle_cn_period, NULL);
+        lv_obj_t *period = button(78, 373, 70, "日线", MINT, toggle_cn_period, NULL);
         period_button = lv_obj_get_child(period, 0);
-        button(195, 373, 76, "新闻", TEXT, open_page, (void *)(intptr_t)NEWS_PAGE);
-        pin = button(280, 373, 76, "置顶", MINT, pin_stock, NULL);
+        button(158, 373, 70, "新闻", TEXT, open_page, (void *)(intptr_t)NEWS_PAGE);
+        button(238, 373, 70, "提醒", MINT, open_page, (void *)(intptr_t)ALERT_PAGE);
+        pin = button(318, 373, 70, "置顶", MINT, pin_stock, NULL);
     }
     pin_button = lv_obj_get_child(pin, 0);
 }
@@ -1144,6 +1262,7 @@ static void render(Page destination)
     switch (page) {
         case WATCHLIST: build_watchlist(false); break;
         case QUOTE: build_quote(us_quote); break;
+        case ALERT_PAGE: build_alert(); break;
         case NEWS_PAGE: build_news(); break;
         case ARTICLE_PAGE: build_article(); break;
         case SETTINGS_PAGE: build_settings(); break;

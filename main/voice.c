@@ -83,6 +83,38 @@ bool opening_preview(void)
     return opening_task && speaker_volume() && xTaskNotifyGive(opening_task) == pdPASS;
 }
 
+static uint8_t alert_pending;
+
+// 涨跌提醒提示音：两声短促的“叮”，音量跟随扬声器设置
+bool alert_beep(void)
+{
+    if (!opening_task || !speaker_volume()) return false;
+    __atomic_store_n(&alert_pending, 1, __ATOMIC_RELAXED);
+    return xTaskNotifyGive(opening_task) == pdPASS;
+}
+
+static void play_alert_tone(void)
+{
+    static const unsigned freq[] = {1046, 1319};
+    int16_t chunk[FRAME_SAMPLES];
+    const unsigned total = SAMPLE_RATE * 11 / 100;
+    const unsigned fade = SAMPLE_RATE / 100;
+    for (unsigned beep = 0; beep < 2 && speaker_volume(); ++beep) {
+        for (unsigned done = 0; done < total; done += FRAME_SAMPLES) {
+            unsigned n = MIN((unsigned)FRAME_SAMPLES, total - done);
+            for (unsigned i = 0; i < n; ++i) {
+                unsigned k = done + i;
+                int32_t value = (int32_t)(6000.0f * sinf(2.0f * (float)M_PI * freq[beep] * k / SAMPLE_RATE));
+                if (k < fade) value = value * (int32_t)k / (int32_t)fade;
+                else if (total - k < fade) value = value * (int32_t)(total - k) / (int32_t)fade;
+                chunk[i] = (int16_t)value;
+            }
+            if (esp_codec_dev_write(speaker, chunk, n * sizeof(int16_t)) != ESP_CODEC_DEV_OK) return;
+        }
+        vTaskDelay(pdMS_TO_TICKS(70));
+    }
+}
+
 static int opening_session(const struct tm *local)
 {
     if (local->tm_wday == 0 || local->tm_wday == 6) return 0;
@@ -106,6 +138,12 @@ static void opening_worker(void *arg)
     bool preview_noon = false;
     for (;;) {
         bool preview = ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(1000)) != 0;
+        if (__atomic_exchange_n(&alert_pending, 0, __ATOMIC_RELAXED)) {
+            xSemaphoreTake(audio_lock, portMAX_DELAY);
+            play_alert_tone();
+            xSemaphoreGive(audio_lock);
+            if (!preview) continue;
+        }
         time_t now = time(NULL) + 8 * 3600;
         struct tm local;
         gmtime_r(&now, &local);

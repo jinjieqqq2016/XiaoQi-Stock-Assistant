@@ -111,6 +111,49 @@ esp_err_t settings_save(const Settings *settings)
     return result;
 }
 
+// 涨跌提醒：价格单位统一为“分”，0 表示未设置
+static int watch_index(const char *symbol)
+{
+    for (size_t i = 0; i < app.settings.count; ++i) {
+        if (!strcmp(app.settings.symbols[i], symbol)) return (int)i;
+    }
+    return -1;
+}
+
+esp_err_t alert_save(const char *symbol, uint32_t above, uint32_t below)
+{
+    xSemaphoreTake(app_mutex, portMAX_DELAY);
+    int index = watch_index(symbol);
+    esp_err_t result = ESP_ERR_NOT_FOUND;
+    if (index >= 0) {
+        Settings next = app.settings;
+        next.alerts[index].above = above;
+        next.alerts[index].below = below;
+        result = settings_save(&next);
+        if (result == ESP_OK) {
+            app.settings = next;
+            ++app.settings_revision;
+            ++app.revision;
+        }
+    }
+    xSemaphoreGive(app_mutex);
+    return result;
+}
+
+bool alert_values(const char *symbol, uint32_t *above, uint32_t *below)
+{
+    bool found = false;
+    xSemaphoreTake(app_mutex, portMAX_DELAY);
+    int index = watch_index(symbol);
+    if (index >= 0) {
+        if (above) *above = app.settings.alerts[index].above;
+        if (below) *below = app.settings.alerts[index].below;
+        found = true;
+    }
+    xSemaphoreGive(app_mutex);
+    return found;
+}
+
 static void overview_load(void)
 {
     nvs_handle_t handle;

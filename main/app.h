@@ -127,6 +127,10 @@ void usage_ack(void);
 unsigned speaker_volume(void);
 bool opening_enabled(void);
 bool opening_preview(void);
+bool alert_beep(void);
+esp_err_t alert_save(const char *symbol, uint32_t above, uint32_t below);
+bool alert_values(const char *symbol, uint32_t *above, uint32_t *below);
+void screen_alert(const char *symbol, bool up);
 bool audio_preferences(unsigned level, bool enabled);
 void market_clear_cache(void);
 

@@ -279,9 +279,26 @@ static bool refresh_quotes(Response *response)
         }
     }
     xSemaphoreTake(app_mutex, portMAX_DELAY);
+    char fired[4][SYMBOL_SIZE];
+    bool fired_up[4];
+    unsigned fired_count = 0;
     if (revision == app.settings_revision) {
         for (size_t i = 0; i < watch_count; ++i) {
             merge_quote(&app.quotes[i], &latest[i]);
+            if (fired_count == sizeof(fired) / sizeof(fired[0])) continue;
+            uint32_t above = app.settings.alerts[i].above, below = app.settings.alerts[i].below;
+            if (!above && !below) continue;
+            double price = strtod(latest[i].price, NULL);
+            if (!(price > 0)) continue;
+            uint32_t cents = (uint32_t)(price * 100.0 + 0.5);
+            bool up = above && cents >= above;
+            bool down = below && cents <= below;
+            if (!up && !down) continue;
+            strcpy(fired[fired_count], app.settings.symbols[i]);
+            fired_up[fired_count++] = up;
+            app.settings.alerts[i].above = app.settings.alerts[i].below = 0;
+            settings_save(&app.settings);
+            ++app.settings_revision;
         }
         if (has_us) app.us_status = http_ok ? US_OK : status == 429 ? US_THROTTLED : US_ERROR;
         if (lookup < count && strcmp(symbols[lookup], app.lookup_symbol) == 0) {
@@ -290,6 +307,8 @@ static bool refresh_quotes(Response *response)
         ++app.revision;
     }
     xSemaphoreGive(app_mutex);
+    // 提示音与屏幕提示回到 LVGL 线程处理，避免和界面线程的锁顺序打结
+    for (unsigned i = 0; i < fired_count; ++i) screen_alert(fired[i], fired_up[i]);
     return has_us;
 }
 

@@ -158,3 +158,35 @@ idf.py -p /dev/cu.usbmodemXXXX flash monitor
 2. `main/app.c`：首次开机（NVS 为空）默认自选新增 `AAPL`，变成 4 只。
 3. `main/market.c`：新增 `fetch_us_trends()`，`push2his` 的 1 分钟 K 失败时改用东财分时接口兜底，逐分钟点退化为同价 K 柱（折线走势），不再直接报错。
 
+
+---
+
+## 8. 本地新增功能：涨跌提醒（价格上下限）
+
+**入口**：个股页（A 股 / 美股）点「提醒」→ 进入「涨跌提醒」页面。
+
+**页面结构**（466×466 圆屏，自下而上）：
+- 顶部：股票名 + 现价
+- 中部两行：「涨破 ▸ 价格」与「跌破 ▸ 价格」，每行右侧 −/+ 各一个按钮
+- 底部：「清除」「返回」两个按钮
+
+**操作**：
+- `+ / −` 每次按当前价的 1% 步进（最低 1 分）。某一边为 `0`（未设置）时，第一次点按以**当前价 ± 1 步**为起点，不会出现从 0 元起算的离谱值。
+- 「清除」把该股上下限归零（并写盘）。
+- 「返回」或右滑回到个股页。
+- 未设置的边显示 `--`，只有设置过的一边参与判断。
+
+**触发逻辑**（`main/market.c`，报价刷新线程内）：
+- 现价（`strtod(price) * 100 + 0.5` 转成「分」）≥ 上限 → 触发「涨破」
+- 现价 ≤ 下限 → 触发「跌破」
+- 命中后：① 该股提醒清零并 `settings_save()` 落盘（只响一次，不重复骚扰）；② 记录到最多 4 条 `fired[][]`；③ **释放 `app_mutex` 之后**才调 `screen_alert()`（先 `alert_beep()` 播提示音，再取 `lvgl_port_lock` 显示 5 秒顶部提示「<代码> 涨破/跌破提醒」）。
+- 锁顺序：`app_mutex` → 释放 → `lvgl_port_lock`，避免与 LVGL 线程形成 ABBA 死锁；改动时勿破坏。
+
+**提示音**（`main/voice.c`）：`play_alert_tone()` 用 1046 Hz / 1319 Hz 两声、各 110 ms、10 ms 淡入淡出，`FRAME_SAMPLES = 320` 分块写 `esp_codec_dev_write`，全程持 `audio_lock`；由 `opening_task` 在播放队列最前面优先处理（`alert_pending` 原子标志），不会和开机播报串音。
+
+**存储**：每只股票 2 个 `uint32`（单位＝分，`0` 表示未设置），随 `settings_v4` 一起写 NVS，并递增 `settings_revision`，网页侧配置同步逻辑不受影响。
+
+**实测**：
+- `./scripts/build.sh` 编译干净（无 error/warning），`build/stock_companion_175c.bin` 6.8 MB，分区余量 16%。
+- 已烧录（460800，5 段 `Hash of data verified`），重启自检正常：heap 7989 KB / PSRAM 7737 KB、自选 4 只、Wi-Fi 连上、28 秒无 panic。
+- 触摸交互（设上限 → 到价响铃 + 顶部提示）需在屏上手动点按确认。
